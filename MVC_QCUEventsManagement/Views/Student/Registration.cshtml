@@ -68,7 +68,7 @@
         {
             var ev = Model.Event;
             var profile = Model.Profile;
-            var banner = ev.HasBanner ? Url.RouteUrl("StudentEventBanner", new { id = ev.Id }) : null;
+            var banner = ev.HasBanner ? Url.RouteUrl("StudentEventBanner", new { id = ev.Id }) : Url.Content(ev.BannerFallback);
 
 
     <!-- Event Context Summary Card -->

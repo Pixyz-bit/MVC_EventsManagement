@@ -41,7 +41,7 @@
                 </section>
                 <section class="event-edit-section lg:col-span-5" aria-labelledby="edit-banner"><h2 id="edit-banner" class="event-edit-heading">Promotional banner</h2>
                     @if (ev.Banner is not null) { <img src="/admin/events/@ev.Id/banner" alt="Current event banner" class="max-h-48 w-full rounded-lg object-contain" /> }
-                    else { <p class="text-sm text-campus-muted">No banner uploaded.</p> }
+                    else { <img src="@Url.Content(MVC_QCUEventsManagement.ViewModels.EventImages.DefaultBanner)" alt="Default campus image" class="max-h-48 w-full rounded-lg object-contain" /><p class="mt-2 text-xs text-campus-muted">Default image · No banner uploaded.</p> }
                     <div><label asp-for="Input.Banner" class="event-label">Replace banner (Optional)</label><input asp-for="Input.Banner" type="file" accept="image/png,image/jpeg,image/webp" class="event-input" /><p class="event-hint">PNG, JPG or WEBP · Up to 5 MB</p><span asp-validation-for="Input.Banner" class="event-error"></span><img id="edit-banner-preview" alt="Selected replacement banner" class="mt-3 hidden max-h-48 max-w-full rounded-lg object-contain" /></div>
                     @if (ev.Banner is not null) { <label class="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" name="removeBanner" value="true" /> Remove current banner</label> }
                 </section>
@@ -103,7 +103,7 @@
             <aside class="rounded-xl border border-campus-line bg-campus-input p-5" aria-label="Promotional banner and seating">
                 <h2 class="text-sm font-bold text-campus-navy">Promotional banner</h2>
                 @if (ev.Banner is not null) { <img src="/admin/events/@ev.Id/banner" alt="Banner for @ev.Title" class="mt-4 max-h-64 w-full rounded-lg object-contain" /> }
-                else { <div class="mt-4 grid aspect-video place-items-center rounded-lg border border-dashed border-campus-field bg-white p-4 text-center text-sm text-campus-muted">No banner uploaded</div> }
+                else { <img src="@Url.Content(MVC_QCUEventsManagement.ViewModels.EventImages.DefaultBanner)" alt="Default campus image" class="mt-4 aspect-video w-full rounded-lg object-cover" /> }
                 <div class="mt-5 border-t border-campus-line pt-5"><p class="text-xs text-campus-muted">Registered students</p><p class="mt-2 text-2xl font-bold tabular-nums text-campus-navy">@ev.Registered <span class="text-sm font-normal text-campus-muted">/ @ev.Capacity seats</span></p>
                     <div role="progressbar" aria-label="Registered seats" aria-valuenow="@ev.Registered" aria-valuemin="0" aria-valuemax="@ev.Capacity" class="mt-3 h-1.5 overflow-hidden rounded-full bg-campus-line"><span class="block h-full bg-campus-action" style="width:@((100m * ev.Registered / ev.Capacity).ToString("0.##", CultureInfo.InvariantCulture))%"></span></div>
                     <div class="mt-2 flex flex-wrap justify-between gap-2 text-xs text-campus-muted"><span>@(ev.Capacity - ev.Registered) seats available</span><span>@((100m * ev.Registered / ev.Capacity).ToString("0.#", CultureInfo.InvariantCulture))% filled</span></div>

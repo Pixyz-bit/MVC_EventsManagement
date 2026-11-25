@@ -294,3 +294,57 @@
     .user-dashboard .event-card-body { padding: 12px; }
     .user-dashboard .event-card { grid-template-rows: 28% minmax(0, 1fr); }
 }
+
+/* Horizontal event details; scroll only when content or viewport requires it. */
+#modalEventDetails .event-modal-dialog {
+    display: grid;
+    grid-template-columns: 30% minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    width: min(1040px, 100%);
+    max-width: 1040px;
+    min-height: min(480px, calc(100dvh - 48px));
+    max-height: calc(100dvh - 48px);
+    border-radius: 20px;
+}
+#modalEventDetails .modal-banner-header { grid-column: 1; grid-row: 1 / 3; height: 100%; min-height: 0; border: 0; border-radius: 0; }
+#modalEventDetails .modal-banner-gradient { background: linear-gradient(180deg, rgb(9 13 22 / 15%), rgb(9 13 22 / 30%) 40%, #090d16 95%); }
+#modalEventDetails .modal-close-btn { top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 8px; }
+#modalEventDetails .modal-close-btn:hover { transform: none; }
+#modalEventDetails .modal-status-badge-container { top: 20px; left: 20px; }
+#modalEventDetails .modal-capacity-summary { position: absolute; z-index: 2; bottom: 24px; left: 24px; right: 24px; }
+#modalEventDetails .modal-capacity-summary .modal-spec-val { margin: 12px 0; font-size: 1.5rem; line-height: 1.35; color: var(--accent-gold); }
+#modalEventDetails .modal-capacity-progress { margin: 16px 0; height: 5px; }
+#modalEventDetails .modal-capacity-bar { background: var(--accent-gold); }
+#modalEventDetails .modal-body-content { grid-column: 2; grid-row: 1; gap: 20px; padding: 26px 28px 22px; scrollbar-gutter: auto; }
+#modalEventDetails .modal-event-title { padding-right: 30px; font-size: 1.4rem; line-height: 1.35; text-transform: none; }
+#modalEventDetails .modal-specs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border-subtle); margin: 0; }
+#modalEventDetails .modal-spec-card { padding: 0; border: 0; background: transparent; border-radius: 0; }
+#modalEventDetails .modal-spec-card:hover { transform: none; box-shadow: none; background: transparent; }
+#modalEventDetails .modal-spec-label { margin-bottom: 5px; font-family: var(--font-sans); font-size: .72rem; font-weight: 500; color: var(--text-secondary); text-transform: none; letter-spacing: 0; }
+#modalEventDetails .modal-spec-val { margin: 0; font-size: .9rem; line-height: 1.5; }
+#modalEventDetails .modal-spec-sub { margin: 4px 0 0; font-size: .78rem; line-height: 1.5; }
+#modalEventDetails .modal-desc-block { background: transparent; border: 0; padding: 0; border-radius: 0; }
+#modalEventDetails .modal-desc-heading { margin: 0 0 6px; font-family: var(--font-sans); color: var(--text-primary); font-size: .85rem; text-transform: none; letter-spacing: 0; }
+#modalEventDetails .modal-desc-text { font-size: .82rem; line-height: 1.7; }
+#modalEventDetails .modal-sponsors-block { gap: 6px; padding: 0; }
+#modalEventDetails .modal-sponsors-label { font-family: var(--font-sans); font-size: .72rem; letter-spacing: 0; text-transform: none; }
+#modalEventDetails #modalSponsorsBadges { display: flex; flex-wrap: wrap; gap: 6px; }
+#modalEventDetails .sponsor-badge { font-size: .7rem; padding: 3px 7px; }
+#modalEventDetails .modal-footer-actions { grid-column: 2; grid-row: 2; gap: 10px; padding: 18px 28px; border-radius: 0; }
+#modalEventDetails .btn-modal-register { padding: 12px 18px; font-size: .78rem; min-height: 44px; text-transform: none; letter-spacing: 0; }
+#modalEventDetails .btn-modal-cancel { min-height: 44px; padding: 10px 16px; font-size: .8rem; }
+@media (max-width: 700px) {
+    #modalEventDetails .event-modal-dialog { grid-template-columns: minmax(0, 1fr); grid-template-rows: 140px minmax(0, 1fr) auto; min-height: 0; max-height: calc(100dvh - 24px); }
+    #modalEventDetails .modal-banner-header { grid-column: 1; grid-row: 1; }
+    #modalEventDetails .modal-capacity-summary { left: auto; right: 20px; bottom: 16px; width: 60%; text-align: right; }
+    #modalEventDetails .modal-capacity-summary .modal-spec-label, #modalEventDetails .modal-capacity-progress { display: none; }
+    #modalEventDetails .modal-capacity-summary .modal-spec-val { font-size: 1rem; margin: 0; }
+    #modalEventDetails .modal-body-content { grid-column: 1; grid-row: 2; padding: 20px; gap: 18px; }
+    #modalEventDetails .modal-event-title { font-size: 1.2rem; padding: 0; }
+    #modalEventDetails .modal-specs-grid { gap: 16px; }
+    #modalEventDetails .modal-footer-actions { grid-column: 1; grid-row: 3; padding: 14px 20px; flex-wrap: wrap; }
+    #modalEventDetails .btn-modal-register { flex: 1; justify-content: center; }
+}
+@media (max-height: 500px) and (min-width: 701px) {
+    #modalEventDetails .event-modal-dialog { min-height: 0; max-height: calc(100dvh - 24px); }
+}

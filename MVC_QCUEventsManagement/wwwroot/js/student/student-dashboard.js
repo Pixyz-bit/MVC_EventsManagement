@@ -30,8 +30,11 @@
         setText('modalRegEnd', event.end);
         setText('modalRegStatusText', open ? 'Open for Enrolled Students' : event.status);
         setText('modalEventSeats', `${event.seats} of ${event.capacity} seats remaining`);
-        setText('modalCapacityBadgeText', `${event.seats} SEATS LEFT`);
-        get('modalCapacityBar').style.width = `${(1 - Number(event.seats) / Math.max(1, Number(event.capacity))) * 100}%`;
+        const capacity = Math.max(1, Number(event.capacity));
+        const seats = Math.max(0, Math.min(Number(event.seats), capacity));
+        get('modalCapacityBar').style.width = `${seats / capacity * 100}%`;
+        get('modalCapacityProgress').setAttribute('aria-valuenow', String(seats));
+        get('modalCapacityProgress').setAttribute('aria-valuemax', String(capacity));
         get('modalRegStatusBadge').replaceChildren(card.querySelector('.card-status-pill').cloneNode(true));
         get('modalSponsorsBadges').replaceChildren(...[...card.querySelectorAll('[data-sponsor]')].map(sponsor => {
             const badge = sponsor.cloneNode(true);

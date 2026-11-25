@@ -7,11 +7,5 @@ public sealed record StudentDashboardEvent(int Id, string Title, string? Descrip
 {
     public string TimeRange => Start.Date == End.Date ? $"{Start:h:mm tt} to {End:h:mm tt}" : $"{Start:MMM d, h:mm tt} to {End:MMM d, h:mm tt}";
 
-    public string BannerFallback => Category switch
-    {
-        "Hackathon" => "~/images/student/hero_cyber_ai.jpg",
-        "Workshop" => "~/images/student/hero_cloud_lab.jpg",
-        "Sports fest" or "Org fair" => "~/images/qcu-campus.png",
-        _ => "~/images/student/campus-clean.jpg"
-    };
+    public string BannerFallback => EventImages.DefaultBanner;
 }

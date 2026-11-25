@@ -1,5 +1,7 @@
 # Functional specification and parity checklist
 
+Event image display (2026-11-25): events without an uploaded banner show the shared generated campus image across student discovery/details/registration and administrator details/edit/create review. Uploaded banners retain precedence; the display fallback is not stored as an event upload. The approved horizontal student details modal retains complete event information, sponsor details, live seat counts, registration-state gating and the existing registration link. Standard desktop content fits without internal scrolling; long content and small viewports retain accessible scrolling and a persistent action footer. See DESIGN.md for presentation rules.
+
 Last updated: 2026-11-24 (Asia/Manila).
 
 ## Evidence and status

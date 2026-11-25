@@ -1,122 +1,36 @@
 <dialog id="modalEventDetails" class="event-modal-backdrop" aria-labelledby="modalEventTitle">
     <div class="event-modal-dialog">
-        <!-- Banner Header with gradient overlay -->
+        <button type="button" class="modal-close-btn" data-close-dialog aria-label="Close Modal">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
         <div class="modal-banner-header" id="modalBannerHeader">
             <div class="modal-banner-gradient"></div>
-
-            <!-- Close Button (Top-Right) -->
-            <button type="button" class="modal-close-btn" data-close-dialog aria-label="Close Modal" title="Close details">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-            </button>
-
-            <!-- Status Badge (Top-Left) -->
             <div id="modalRegStatusBadge" class="modal-status-badge-container"></div>
-
-            <!-- Capacity Indicator (Bottom-Right) -->
-            <div class="modal-capacity-pill" id="modalCapacityBadge">
-                <svg class="capacity-pill-icon" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                </svg>
-                <span id="modalCapacityBadgeText">-- SEATS</span>
+            <div class="modal-capacity-summary">
+                <div class="modal-spec-label">Seats remaining</div>
+                <p class="modal-spec-val" id="modalEventSeats">--</p>
+                <div class="modal-capacity-progress" id="modalCapacityProgress" role="progressbar" aria-label="Seats remaining" aria-valuenow="0" aria-valuemin="0" aria-valuemax="1"><div class="modal-capacity-bar" id="modalCapacityBar" style="width:0%"></div></div>
+                <p class="modal-spec-sub" id="modalRegStatusText">--</p>
             </div>
         </div>
-
-        <!-- Modal Body Content -->
         <div class="modal-body-content">
-            <div>
-                <h2 class="modal-event-title" id="modalEventTitle">--</h2>
-            </div>
-
-            <!-- 4-item grid of specifications -->
-            <div class="modal-specs-grid">
-                <div class="modal-spec-card">
-                    <div class="modal-spec-label">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                            <line x1="16" y1="2" x2="16" y2="6"></line>
-                            <line x1="8" y1="2" x2="8" y2="6"></line>
-                            <line x1="3" y1="10" x2="21" y2="10"></line>
-                        </svg>
-                        <span>Date &amp; Schedule</span>
-                    </div>
-                    <div class="modal-spec-val" id="modalEventDate">--</div>
-                    <div class="modal-spec-sub" id="modalEventTime">--</div>
-                </div>
-
-                <div class="modal-spec-card">
-                    <div class="modal-spec-label">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                            <circle cx="12" cy="10" r="3"></circle>
-                        </svg>
-                        <span>Location &amp; Venue</span>
-                    </div>
-                    <div class="modal-spec-val" id="modalEventVenue">--</div>
-                    <div class="modal-spec-sub">Quezon City University</div>
-                </div>
-
-                <div class="modal-spec-card">
-                    <div class="modal-spec-label">
-                        <svg viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                        </svg>
-                        <span>Live Capacity</span>
-                    </div>
-                    <div class="modal-spec-val" id="modalEventSeats">--</div>
-                    <div class="modal-capacity-progress">
-                        <div class="modal-capacity-bar" id="modalCapacityBar" style="width: 0%;"></div>
-                    </div>
-                </div>
-
-                <div class="modal-spec-card">
-                    <div class="modal-spec-label">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <polyline points="12 6 12 12 16 14"></polyline>
-                        </svg>
-                        <span>Registration Window</span>
-                    </div>
-                    <dl class="modal-spec-val modal-reg-period" id="modalRegPeriod">
-                        <div class="modal-reg-period-row"><dt>Start</dt><dd id="modalRegStart">--</dd></div>
-                        <div class="modal-reg-period-row"><dt>End</dt><dd id="modalRegEnd">--</dd></div>
-                    </dl>
-                    <div class="modal-spec-sub" id="modalRegStatusText">Open for Enrolled Students</div>
-                </div>
-            </div>
-
-            <!-- Event Description Block -->
-            <div class="modal-desc-block">
-                <div class="modal-desc-heading">About This Campus Event</div>
-                <p class="modal-desc-text" id="modalEventDescription">--</p>
-            </div>
-
-            <!-- Sponsors Block -->
-            <div class="modal-sponsors-block" id="modalSponsorsArea">
-                <span class="modal-sponsors-label">PARTNERS &amp; SPONSORS:</span>
-                <div id="modalSponsorsBadges" style="display:inline-flex; flex-wrap:wrap; gap:0.4rem;"></div>
-            </div>
+            <h2 class="modal-event-title" id="modalEventTitle">--</h2>
+            <dl class="modal-specs-grid">
+                <div class="modal-spec-card"><dt class="modal-spec-label">Date &amp; schedule</dt><dd class="modal-spec-val" id="modalEventDate">--</dd><dd class="modal-spec-sub" id="modalEventTime">--</dd></div>
+                <div class="modal-spec-card"><dt class="modal-spec-label">Location &amp; venue</dt><dd class="modal-spec-val" id="modalEventVenue">--</dd><dd class="modal-spec-sub">Quezon City University</dd></div>
+                <div class="modal-spec-card"><dt class="modal-spec-label">Registration opens</dt><dd class="modal-spec-val" id="modalRegStart">--</dd></div>
+                <div class="modal-spec-card"><dt class="modal-spec-label">Registration closes</dt><dd class="modal-spec-val" id="modalRegEnd">--</dd></div>
+            </dl>
+            <section class="modal-desc-block"><h3 class="modal-desc-heading">Event description</h3><p class="modal-desc-text" id="modalEventDescription">--</p></section>
+            <div class="modal-sponsors-block" id="modalSponsorsArea"><span class="modal-sponsors-label">Partners &amp; sponsors</span><div id="modalSponsorsBadges"></div></div>
         </div>
-
-        <!-- Modal Footer -->
         <div class="modal-footer-actions">
             <button type="button" class="btn-modal-cancel" data-close-dialog>Close</button>
-            <a id="modalRegisterBtn" href="#" class="btn-modal-register">
-                <span>Register to this event</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-            </a>
+            <a id="modalRegisterBtn" href="#" class="btn-modal-register"><span>Register to this event</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a>
         </div>
     </div>
 </dialog>
 
-<!-- ══════════════════════════════════════════════════════════════
-     PASS CANCELLATION CONFIRMATION MODAL DIALOG
-     ══════════════════════════════════════════════════════════════ -->
 <dialog id="modalCancelRegistration" class="cancel-modal-backdrop" aria-labelledby="cancelModalTitle">
     <div class="cancel-modal-dialog">
         <!-- Header with Close & Warning Badge -->
