@@ -34,7 +34,7 @@
 @layer components {
   .login-layout { position: relative; isolation: isolate; min-height: 100dvh; overflow: hidden; background: var(--color-login-navy); color: var(--color-login-text); color-scheme: dark; }
   .login-photo { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% center; }
-  .login-fade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, #0b1323 0%, rgb(11 19 35 / 99%) 28%, rgb(11 19 35 / 94%) 40%, rgb(11 19 35 / 68%) 55%, rgb(11 19 35 / 20%) 78%, rgb(11 19 35 / 8%) 100%), linear-gradient(0deg, rgb(11 19 35 / 65%), transparent 50%); }
+  .login-fade { position: absolute; inset: 0 auto 0 0; width: 50%; z-index: 1; pointer-events: none; background: linear-gradient(90deg, #0b1323 0%, rgb(11 19 35 / 99%) 55%, rgb(11 19 35 / 85%) 75%, rgb(11 19 35 / 45%) 90%, rgb(11 19 35 / 0%) 100%); }
   .login-content { position: relative; z-index: 2; display: flex; flex-direction: column; min-height: 100dvh; padding: clamp(1.5rem, 4dvh, 2.5rem) clamp(1.5rem, 5vw, 5rem); }
   .login-brand { display: flex; align-items: center; gap: .75rem; }
   .login-brand-name { font-size: .875rem; font-weight: 700; line-height: 1.5; }
@@ -55,21 +55,13 @@
   .login-submit:hover { background: #facc15; }
   .login-layout :is(input, button):focus-visible { outline: 2px solid var(--color-login-gold); outline-offset: 3px; }
   .login-layout ::selection { background: var(--color-login-gold); color: var(--color-login-navy); }
-  .login-campus-copy { position: absolute; right: clamp(1.5rem, 5vw, 5rem); bottom: clamp(1.5rem, 4dvh, 2.5rem); width: min(35%, 23rem); }
-  .login-campus-kicker { margin-bottom: 1rem; color: var(--color-login-gold); font-size: .6875rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
-  .login-campus-copy h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.3; font-weight: 650; letter-spacing: -.025em; }
-  .login-campus-description { margin-top: 1.25rem; color: #e0e8f3; font-size: .875rem; line-height: 1.8; }
   @media (max-width: 45rem) {
     .login-main { grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); gap: 1.75rem; }
-    .login-campus-description { display: none; }
-    .login-campus-copy h2 { font-size: 1.4375rem; }
   }
   @media (max-width: 45rem), (max-height: 27rem) {
     .login-main { display: block; padding-block: 2.5rem 1rem; }
     .login-section { max-width: 24rem; margin-inline: auto; }
-    .login-campus-copy { display: none; }
     .login-photo { opacity: .25; }
-    .login-fade { background: linear-gradient(90deg, rgb(11 19 35 / 97%), rgb(11 19 35 / 72%)), linear-gradient(0deg, #0b1323, transparent); }
   }
   .directory-filter-menu { @apply sm:relative; }
   .directory-filter-panel { @apply absolute inset-x-4 top-full z-10 mt-2 space-y-3 rounded-xl border border-campus-line bg-white p-4 shadow-md sm:right-0 sm:left-auto sm:w-60; }

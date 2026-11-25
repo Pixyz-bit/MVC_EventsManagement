@@ -2,6 +2,8 @@
 
 Last updated: 2026-11-25 (Asia/Manila).
 
+Latest login refinement: the campus message is removed, and the horizontal navy fade is limited to the left 50% of the viewport, ending transparently at its midpoint. Reference-led form organization and navy/gold colors remain. Tailwind/Release publish and desktop/mobile rendered bounds checks passed; see TESTING.md.
+
 Related specifications: [scope](PROJECT_SCOPE.md), [architecture](ARCHITECTURE.md), [database and security](DATABASE_AND_SECURITY.md), [design and page references](../DESIGN.md), [skills](SKILLS.md), [functionality](FUNCTIONAL_SPEC.md), [testing](TESTING.md), and [setup](SETUP.md). Documentation ownership and commit rules are in [AGENTS.md](../AGENTS.md).
 
 Status vocabulary: Not started, In progress, Blocked, Complete. A blocker identifies the missing input and independent work that can continue. A code milestone requires relevant passing verification and a Git checkpoint. Page-specific reference status is maintained only in DESIGN.md.
