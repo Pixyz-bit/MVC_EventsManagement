@@ -1,8 +1,8 @@
 # UI design, Tailwind, and page references
 
-Login spacing refinement (2026-11-25): the campus message is anchored to the lower right of the content grid, retaining left-aligned text and the page's right/bottom gutters. The form has a 23rem desktop measure, 32px intro separation, 24px field-group gaps and more breathing room within the caption. At 720px and below, or short landscape heights, the caption is hidden to keep the form readable. The removed university/system footer stays absent. The previous white login was captured from the retained pre-theme published build for the user's comparison; it is not restored as the active design.
+Login reference refinement (2026-11-25): [left-side layout reference](MVC_QCUEventsManagement/DesignReferences/Account/login-left-layout.png) controls the elements and arrangement, while navy/gold colors remain. Seal beside Quezon City University / Events Management sits above a vertically centered 25rem form: Sign in heading, original helper copy, labeled blank fields with Show/Hide and a full-width pill-shaped Sign in button without an arrow. The form uses 32px intro separation, 20px field-group gaps and 12px input corners. The campus message stays at the lower right with page gutters; it is hidden below 720px and on short landscape screens. The removed university/system footer stays absent. The old white login screenshot is a comparison, not the active palette.
 
-Last updated: 2026-11-24 (Asia/Manila).
+Last updated: 2026-11-25 (Asia/Manila).
 
 Student pass download retains the finalized student layout/classes and label. The control is a native link: its first activation prepares the full PNG, retains the file URL/filename and starts the browser download; repeated activation reuses that file. Concurrent preparation is blocked with aria-disabled, and export failures remain retryable with the existing error message.
 
