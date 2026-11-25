@@ -33,7 +33,7 @@
 
 @layer components {
   .login-layout { position: relative; isolation: isolate; min-height: 100dvh; overflow: hidden; background: var(--color-login-navy); color: var(--color-login-text); color-scheme: dark; }
-  .login-photo { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% center; }
+  .login-photo { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
   .login-fade { position: absolute; inset: 0 auto 0 0; width: 50%; z-index: 1; pointer-events: none; background: linear-gradient(90deg, #0b1323 0%, rgb(11 19 35 / 99%) 55%, rgb(11 19 35 / 85%) 75%, rgb(11 19 35 / 45%) 90%, rgb(11 19 35 / 0%) 100%); }
   .login-content { position: relative; z-index: 2; display: flex; flex-direction: column; min-height: 100dvh; padding: clamp(1.5rem, 4dvh, 2.5rem) clamp(1.5rem, 5vw, 5rem); }
   .login-brand { display: flex; align-items: center; gap: .75rem; }

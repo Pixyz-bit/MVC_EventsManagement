@@ -2,6 +2,8 @@
 
 Last updated: 2026-11-25 (Asia/Manila).
 
+Login wallpaper crop now centers horizontally and vertically. Tailwind, Release publish and live-browser computed-position/render checks passed; see DESIGN.md and TESTING.md.
+
 Student card refinement: visible sponsors removed, consistent 3:4 cards implemented and existing modal sponsor details retained. Dashboard HTTP/SQL and Release publish passed. The horizontal event modal is now approved and implemented. The user approved using the generated wallpaper and editing its sign to the requested two lines; the final image is shared by login and events without banners. Standard desktop modal content fits without internal scrolling; mobile reflow and existing registration routes were verified. See DESIGN.md and TESTING.md.
 
 Latest login refinement: the campus message is removed, and the horizontal navy fade is limited to the left 50% of the viewport, ending transparently at its midpoint. Reference-led form organization and navy/gold colors remain. Tailwind/Release publish and desktop/mobile rendered bounds checks passed; see TESTING.md.
