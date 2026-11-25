@@ -32,7 +32,7 @@ Tailwind implementation conventions:
 
 ### Page reference and verification register
 
-The login fills the viewport edge to edge. On desktop the seal stays at the top left and the form is vertically centered. The white background behind the form fades left to right into the QCU campus photo. The form uses softly filled fields, a blue sign-in button, and a keyboard-accessible Show/Hide password control. The solid white background fills the screen below the large breakpoint and on short landscape screens. Spacing responds to viewport height, and the page can scroll when the available height is too small to show every control. Plus Jakarta Sans is served locally. Validation appears by the affected field or above the form for failed credentials.
+The login uses the user-approved student-theme preview (2026-11-25): navy fading left to right into the existing campus-clean photograph, local Plus Jakarta Sans, QCU branding, dark fields and a gold Sign in button. The university/system footer is omitted as requested. Background image and overlay use layers 0/1; content uses layer 2 so the fade cannot cover fields. Wider screens show the campus caption; narrow and short screens prioritize the form. The page fills the viewport and scrolls when needed. Existing identifiers, autocomplete, antiforgery, validation and keyboard-accessible Show/Hide behavior remain intact. See [testing](docs/TESTING.md) for rendered checks.
 
 The source page/action inventory is recorded in [the functional specification](docs/FUNCTIONAL_SPEC.md). This register tracks design references and visual verification.
 
@@ -40,7 +40,7 @@ The white admin sidebar is 16rem wide on desktop. It follows the supplied Web Fo
 
 | Portal | Page/workflow | Source reference | Design reference | Status |
 | --- | --- | --- | --- | --- |
-| Account | Login | Frontend/Login/Login.aspx | [Supplied layout reference](MVC_QCUEventsManagement/DesignReferences/Account/login-layout.png) with the original MVC white fade | See [testing](docs/TESTING.md) |
+| Account | Login | Frontend/Login/Login.aspx | User-approved navy/gold student-theme preview with a left-to-right campus fade, 2026-11-25; footer removed | See [testing](docs/TESTING.md) |
 | Shared | Access denied / entry routing | Frontend/AccessDenied.aspx; Default.aspx | Shared account styling for initial access feedback | Functional page and entry routing verified |
 | Admin | Shared sidebar | Admin.Master | [White sidebar reference](MVC_QCUEventsManagement/DesignReferences/Admin/sidebar-white.png) and [header detail](MVC_QCUEventsManagement/DesignReferences/Admin/sidebar-white-header.png), with the first MVC branding | See [testing](docs/TESTING.md) |
 | Admin | Event Directory | AdminEvents.aspx | User-directed redesign using the shared white QCU admin styling and the original toolbar screenshot | The results panel fills the available space beside the sidebar with responsive gutters and compact typography and controls. Registration tabs and search share a row on wide screens and stack on smaller screens. The active tab is underlined. Counts show on the unsearched directory, and the separate result-count strip is omitted. Desktop results align in columns and stack on smaller screens. See [testing](docs/TESTING.md). |

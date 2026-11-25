@@ -1,5 +1,7 @@
 # Architecture and folder structure
 
+The login remains in Views/Login/Login.cshtml with the shared account layout and existing account/login.js. Its approved navy/gold styling is scoped to login classes in Styles/app.css and compiled into the existing app.css. It reuses the student campus photograph, with explicit image/overlay/content stacking; authentication routing and services are unchanged.
+
 Last updated: 2026-11-24 (Asia/Manila).
 
 student-pass.js prepares the full pass PNG with the existing html-to-image library, then retains the data URL and download filename on the existing styled native link. It avoids detached temporary-link downloads, prevents duplicate export work and permits retries after failure. Student pass ownership/status rules and styling remain unchanged.
