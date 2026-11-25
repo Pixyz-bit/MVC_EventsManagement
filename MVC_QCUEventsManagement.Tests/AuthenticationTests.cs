@@ -930,7 +930,9 @@ public sealed class AuthenticationTests : IAsyncLifetime
         var passPath = RedirectPath(booked);
         Assert.StartsWith("/student/passes/", passPath);
         using var pass = await client.GetAsync(passPath);
-        Assert.Contains("qrCanvas", await pass.Content.ReadAsStringAsync());
+        var passMarkup = await pass.Content.ReadAsStringAsync();
+        Assert.Contains("qrCanvas", passMarkup);
+        Assert.Matches("<a\\b[^>]*id=\"btnDownloadPass\"", passMarkup);
         using var duplicate = await client.PostAsync(path, Booking("3"));
         Assert.Equal(passPath, RedirectPath(duplicate));
         Assert.Equal(1, await db.Events.Where(e => e.EventId == ev.EventId).Select(e => e.CurrentRegistrations).SingleAsync());

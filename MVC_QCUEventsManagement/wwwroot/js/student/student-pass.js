@@ -22,20 +22,28 @@
     context.fillRect(0, 0, size, size);
     context.drawImage(holder.querySelector('canvas'), padding, padding);
 
-    download.addEventListener('click', async () => {
-        download.disabled = true;
+    let preparing = false;
+    download.addEventListener('click', async event => {
+        // Retain the generated file on the visible link for native saving and repeat downloads.
+        if (download.hasAttribute('download')) return;
+        event.preventDefault();
+        if (preparing) return;
+        preparing = true;
+        download.setAttribute('aria-disabled', 'true');
         const error = document.getElementById('passDownloadError');
         try {
             error.hidden = true;
             await document.fonts.ready;
-            const link = document.createElement('a');
-            link.download = `${reference}.png`;
-            link.href = await htmlToImage.toPng(document.getElementById('boardingPassElement'), { pixelRatio: 2 });
-            link.click();
+            const png = await htmlToImage.toPng(document.getElementById('boardingPassElement'), { pixelRatio: 2 });
+            download.href = png;
+            download.download = `${reference}.png`;
+            download.removeAttribute('aria-disabled');
+            download.click();
         } catch {
             error.hidden = false;
         } finally {
-            download.disabled = false;
+            preparing = false;
+            download.removeAttribute('aria-disabled');
         }
     });
 })();

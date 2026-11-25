@@ -2,6 +2,8 @@
 
 Last updated: 2026-11-24 (Asia/Manila).
 
+Student pass download retains the finalized student layout/classes and label. The control is a native link: its first activation prepares the full PNG, retains the file URL/filename and starts the browser download; repeated activation reuses that file. Concurrent preparation is blocked with aria-disabled, and export failures remain retryable with the existing error message.
+
 Administrator profile dialogs show account fields directly, without the redundant single Account Information tab. Student profiles retain their Student Information/Account Information tabs. Switching the managed role updates this visibility while preserving access to the applicable fields.
 
 User Directory Filters refinement: [supplied long-panel reference](MVC_QCUEventsManagement/DesignReferences/Admin/user-directory-filters-before.png) and [ordering revision](MVC_QCUEventsManagement/DesignReferences/Admin/user-directory-filter-order-before.png). The panel uses two columns from 480px: Role beside Account status, Campus beside College, then Program across the full width. The student-filter helper note is removed at the user's request. Reset/Apply share a full-width footer and remain on one line. The panel is capped at 32rem, anchored within the toolbar to prevent viewport overflow, and stacks below 480px. Existing QCU tokens and filter behavior remain authoritative.

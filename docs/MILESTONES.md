@@ -29,6 +29,8 @@ Create Event now shares Event Directory's responsive page padding and heading/su
 
 ## Current handoff
 
+The finalized pass design now uses a retained native file-download link with preparation/retry protection; two client regressions and Release publish pass. A second fictional browser registration produced TCK-3593-02814 and generated the full PNG successfully, but automated retrieval is blocked by the browser's data-URL protocol policy. Full-file QR decoding still requires a user-controlled saved PNG; do not claim it passed. The login theme request is currently a proposal only and does not authorize replacing the production login design.
+
 The in-app student registration → owned pass → administrator manual lookup → explicit admission → duplicate rejection flow passed on 2026-11-25 using newly created fictional pass TCK-3593-02810; SQL verified the stored timestamp and stable 23-seat count. Full student PNG-download/QR verification remains blocked by the in-app browser download API hanging/resetting, despite the page reporting no export error. Do not equate this with the already verified generated sample QR sheets. Both apps were restarted and login HTTP 200 confirmed: MVC 5314, Web Forms 51717.
 
 Both local apps now have the authorized `nov24-preview` batch: 9 admin-preview events and 36 students per app, with mixed reservations/attendance and 8 unscanned scanner-practice passes each. Both batches passed preservation/integrity/idempotency checks; 20 authenticated admin-page checks, 16 ValidPending lookups and 16 independent PNG QR decodes passed without confirming admission. Credentials/QR files are private and untracked; see SETUP.md. The broader student full-pass browser download check remains separate.
