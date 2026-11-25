@@ -2,6 +2,8 @@
 
 Last updated: 2026-11-25 (Asia/Manila).
 
+Student card refinement: visible sponsors removed, consistent 3:4 cards implemented and existing modal sponsor details retained. Dashboard HTTP/SQL and Release publish passed. Horizontal event-modal redesign is a proposal only; photo enhancement was rejected because generated details changed. See DESIGN.md and TESTING.md.
+
 Latest login refinement: the campus message is removed, and the horizontal navy fade is limited to the left 50% of the viewport, ending transparently at its midpoint. Reference-led form organization and navy/gold colors remain. Tailwind/Release publish and desktop/mobile rendered bounds checks passed; see TESTING.md.
 
 Related specifications: [scope](PROJECT_SCOPE.md), [architecture](ARCHITECTURE.md), [database and security](DATABASE_AND_SECURITY.md), [design and page references](../DESIGN.md), [skills](SKILLS.md), [functionality](FUNCTIONAL_SPEC.md), [testing](TESTING.md), and [setup](SETUP.md). Documentation ownership and commit rules are in [AGENTS.md](../AGENTS.md).

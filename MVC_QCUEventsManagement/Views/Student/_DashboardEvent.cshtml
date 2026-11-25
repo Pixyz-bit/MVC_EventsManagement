@@ -61,8 +61,7 @@
         }
         else
         {
-            <div class="card-sponsors-row">
-                <span class="sponsor-label">SPONSORS:</span>
+            <div hidden>
                 @foreach (var sponsor in Model.Sponsors.DefaultIfEmpty("NONE")) { <span class="sponsor-pill" data-sponsor>@sponsor</span> }
             </div>
             <div class="card-action-row"><button type="button" class="btn-view-details" data-event-details><span>VIEW DETAILS &rarr;</span></button></div>
