@@ -2,7 +2,7 @@
 
 Last updated: 2026-11-25 (Asia/Manila).
 
-Login wallpaper crop now centers horizontally and vertically. Tailwind, Release publish and live-browser computed-position/render checks passed; see DESIGN.md and TESTING.md.
+Login wallpaper now physically shifts right on desktop by occupying the rightmost 85% of the viewport, with a centered crop. The form and half-width fade retain their positions; mobile stays full-width. Tailwind, Release publish and live-browser bounds/render checks passed; see DESIGN.md and TESTING.md.
 
 Student card refinement: visible sponsors removed, consistent 3:4 cards implemented and existing modal sponsor details retained. Dashboard HTTP/SQL and Release publish passed. The horizontal event modal is now approved and implemented. The user approved using the generated wallpaper and editing its sign to the requested two lines; the final image is shared by login and events without banners. Standard desktop modal content fits without internal scrolling; mobile reflow and existing registration routes were verified. See DESIGN.md and TESTING.md.
 
