@@ -282,8 +282,9 @@
 }
 .user-dashboard .card-meta-line { line-height: 1.4; margin-bottom: 4px; }
 .user-dashboard .card-meta-line > span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.user-dashboard .card-venue-seating { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; margin-bottom: 4px; }
-.user-dashboard .card-venue-seating .card-meta-line { min-width: 0; margin-bottom: 0; }
+.user-dashboard .card-venue-seating { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(58%); gap: 4px 12px; margin-bottom: 4px; }
+.user-dashboard .card-venue-seating .card-meta-line { min-width: 0; margin-bottom: 0; align-items: flex-start; }
+.user-dashboard :is(.card-date, .card-time) > span { white-space: normal; overflow: visible; }
 .user-dashboard .card-seating { white-space: nowrap; }
 .user-dashboard .card-seating strong { color: var(--accent-gold); font-weight: 700; }
 .user-dashboard .card-action-row { flex-shrink: 0; margin-top: 4px; padding-top: 4px; }
