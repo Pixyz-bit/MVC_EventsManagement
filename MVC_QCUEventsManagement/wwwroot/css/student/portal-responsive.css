@@ -255,7 +255,7 @@
     .auth-page *, .user-portal *, .auth-page *::before, .user-portal *::before { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
-/* Square event tiles with a full-width banner occupying 20% of the card height. */
+/* Square event tiles with a full-width banner occupying 40% of the card height. */
 .user-dashboard :is(.events-grid, .registered-cards-grid) {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 420px));
 }
@@ -263,7 +263,7 @@
     aspect-ratio: 1 / 1;
     align-self: start;
     display: grid;
-    grid-template-rows: minmax(0, 1fr) minmax(0, 4fr);
+    grid-template-rows: minmax(0, 2fr) minmax(0, 3fr);
     min-width: 0;
 }
 .user-dashboard .event-promo-banner { height: auto; min-height: 0; padding: 0; aspect-ratio: auto; }
@@ -287,8 +287,9 @@
 .user-dashboard :is(.card-date, .card-time) > span { white-space: normal; overflow: visible; }
 .user-dashboard .card-seating { white-space: nowrap; }
 .user-dashboard .card-seating strong { color: var(--accent-gold); font-weight: 700; }
-.user-dashboard .card-action-row { flex-shrink: 0; margin-top: 4px; padding-top: 4px; }
+.user-dashboard .card-action-row { flex-shrink: 0; margin-top: auto; padding-top: 4px; justify-content: flex-end; }
 .user-dashboard .card-action-row > :is(a, button) { min-height: 44px; }
+.user-dashboard .card-action-row:not(.pass-card-action-row) > button { width: auto; }
 .user-dashboard .pass-card-action-row { flex-direction: row; flex-wrap: nowrap; gap: 8px; }
 .user-dashboard .pass-card-action-row > :is(a, button) { width: auto; padding-inline: 10px; font-size: .75rem; }
 .user-dashboard .pass-card-action-row > a { flex: 1; }
@@ -302,7 +303,9 @@
     .user-dashboard .pass-card-action-row { gap: 8px; }
 }
 @media (max-width: 360px) {
-    .user-dashboard .event-card-body { padding: 12px; }
+    .user-dashboard .event-card-body { padding: 8px; }
+    .user-dashboard .card-event-name { font-size: .875rem; line-height: 1.2; min-height: 2.4em; max-height: 2.4em; margin-bottom: 4px; }
+    .user-dashboard .card-venue-seating { row-gap: 2px; margin-bottom: 2px; }
 }
 
 /* Horizontal event details; scroll only when content or viewport requires it. */
