@@ -60,7 +60,7 @@
             <div class="event-summary-card" role="status">
         <h3 class="event-summary-title">Registration unavailable</h3>
         @if (Model is not null) { <p>@Model.Event.Title</p> }
-        <p>@(Model?.Event.Status == "Opens soon" ? $"Registration opens {Model.Event.RegStart:MMM d, yyyy}." : "Registration is unavailable for this event.")</p>
+        <p>@(Model?.Event.Status == "Opens soon" ? $"Registration opens {Model.Event.RegStart:MMMM d, yyyy}." : "Registration is unavailable for this event.")</p>
         <a href="@Url.RouteUrl("StudentDashboard")#events-section" class="btn-secondary">Back to Campus Events</a>
     </div>
         }

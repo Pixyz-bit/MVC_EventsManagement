@@ -7,5 +7,5 @@ public sealed record ScanAttendee(int RegistrationId, int EventId, string EventT
     string EventStatus, DateTime EventEnd, string? CancellationReason, DateTime? CheckInTimestamp, byte[] Version, byte[] EventVersion)
 {
     public string TicketReference => FormattableString.Invariant($"TCK-{EventId:D4}-{RegistrationId:D5}");
-    public string? CheckInDisplay => CheckInTimestamp?.ToString("MMM d, yyyy, h:mm:ss tt", CultureInfo.InvariantCulture);
+    public string? CheckInDisplay => CheckInTimestamp?.ToString("MMMM d, yyyy, h:mm:ss tt", CultureInfo.InvariantCulture);
 }

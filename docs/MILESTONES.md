@@ -1,5 +1,7 @@
 # Milestone plan and progress
 
+Student cards now use compact square dimensions with available/total seating, and visible MVC dates use the full December 4, 2026 format. Release publish, 41 existing HTTP/SQL page regressions and narrow student-card/date rendering checks passed; native date entry remains browser-controlled. See DESIGN.md and TESTING.md.
+
 Last updated: 2026-11-28 (Asia/Manila).
 
 Login wallpaper now physically shifts right on desktop by occupying the rightmost 70% of the viewport, with a centered crop. The form and half-width fade retain their positions; mobile stays full-width. Tailwind, Release publish and live-browser bounds/render checks passed; see DESIGN.md and TESTING.md.

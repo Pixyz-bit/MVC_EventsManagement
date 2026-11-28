@@ -7,10 +7,10 @@
     var badgeText = Model.Status == "Opens soon" ? "SOON" : Model.Status.ToUpperInvariant();
 }
 <article class="event-card @(registered ? "registered-pass-card" : "")" id="card-@Model.Id" data-category="@Model.Category"
-         data-title="@Model.Title" data-venue="@Model.Venue" data-date="@Model.Start.ToString("MMM d, yyyy")"
+         data-title="@Model.Title" data-venue="@Model.Venue" data-date="@Model.Start.ToString("MMMM d, yyyy")"
          data-time="@Model.TimeRange" data-caption="@(Model.Description ?? "Discover event agenda, network with university partners, and confirm your attendance pass.")"
          data-banner="@banner" data-register="@registerUrl" data-status="@Model.Status" data-capacity="@Model.Capacity" data-seats="@Model.SeatsAvailable"
-         data-start="@Model.RegStart.ToString("MMM d, yyyy")" data-end="@Model.RegEnd.ToString("MMM d, yyyy")"
+         data-start="@Model.RegStart.ToString("MMMM d, yyyy")" data-end="@Model.RegEnd.ToString("MMMM d, yyyy")"
          data-pass="@Model.PassReference" data-cancel="@(registered ? Url.Action("CancelPass", new { id = Model.RegistrationId }) : null)">
     <!-- Top Half: Promotional Banner Area -->
     <div class="event-promo-banner" style="background-image:url('@banner')">
@@ -40,7 +40,7 @@
                 <line x1="8" y1="2" x2="8" y2="6"></line>
                 <line x1="3" y1="10" x2="21" y2="10"></line>
             </svg>
-            <span>@Model.Start.ToString("MM/dd/yyyy")</span>
+            <span>@Model.Start.ToString("MMMM d, yyyy")</span>
         </div>
 
         <!-- Time Line with Clock Icon -->

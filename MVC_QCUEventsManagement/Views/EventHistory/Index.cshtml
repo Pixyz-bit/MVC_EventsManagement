@@ -74,7 +74,7 @@
                         <div class="col-start-1 min-w-0 lg:col-start-auto">
                             <span class="mb-1 block text-xs text-campus-muted lg:sr-only">Venue & date</span>
                             <p class="text-[13px] leading-6 font-semibold wrap-break-word">@item.Venue</p>
-                            <time datetime="@item.StartsAt.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" class="mt-0.5 block text-[13px] leading-5 font-medium tabular-nums text-campus-muted">@item.StartsAt.ToString("MMM d, yyyy", CultureInfo.InvariantCulture)</time>
+                            <time datetime="@item.StartsAt.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" class="mt-0.5 block text-[13px] leading-5 font-medium tabular-nums text-campus-muted">@item.StartsAt.ToString("MMMM d, yyyy", CultureInfo.InvariantCulture)</time>
                         </div>
                         <div class="col-start-2 row-start-2 row-end-4 self-end lg:col-start-auto lg:row-auto lg:self-auto lg:text-right">
                             <a asp-route="AdminEventAnalytics" asp-route-id="@item.EventId" asp-route-from="history" aria-label="View report for @item.Title" class="@focus event-secondary min-w-16">View</a>

@@ -13,7 +13,7 @@
         }
     </div>
     <dl class="mt-4 grid gap-x-8 gap-y-4 text-sm sm:grid-cols-3">
-        <div class="min-w-0"><dt class="mb-1 text-xs text-campus-muted">Event date</dt><dd class="font-semibold"><time datetime="@Model.Start.ToString("yyyy-MM-dd", culture)">@Model.Start.ToString("dddd, MMM d, yyyy", culture)</time><span class="mt-1 block text-xs font-normal text-campus-muted">@Model.Start.ToString("h:mm tt", culture) – @Model.End.ToString(Model.Start.Date == Model.End.Date ? "h:mm tt" : "MMM d, yyyy h:mm tt", culture)</span></dd></div>
+        <div class="min-w-0"><dt class="mb-1 text-xs text-campus-muted">Event date</dt><dd class="font-semibold"><time datetime="@Model.Start.ToString("yyyy-MM-dd", culture)">@Model.Start.ToString("MMMM d, yyyy", culture)</time><span class="mt-1 block text-xs font-normal text-campus-muted">@Model.Start.ToString("h:mm tt", culture) – @Model.End.ToString(Model.Start.Date == Model.End.Date ? "h:mm tt" : "MMMM d, yyyy h:mm tt", culture)</span></dd></div>
         <div class="min-w-0"><dt class="mb-1 text-xs text-campus-muted">Venue</dt><dd class="font-semibold wrap-break-word">@Model.Venue</dd></div>
         <div><dt class="mb-1 text-xs text-campus-muted">Registered seats</dt><dd class="font-semibold tabular-nums">@Model.Registered / @Model.Capacity</dd></div>
     </dl>

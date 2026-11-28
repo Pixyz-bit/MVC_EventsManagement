@@ -5,7 +5,7 @@ public sealed record StudentDashboardEvent(int Id, string Title, string? Descrip
     bool HasBanner, IReadOnlyList<string> Sponsors, string? PassReference, bool CheckedIn,
     int? RegistrationId, bool CanCancel, int Capacity)
 {
-    public string TimeRange => Start.Date == End.Date ? $"{Start:h:mm tt} to {End:h:mm tt}" : $"{Start:MMM d, h:mm tt} to {End:MMM d, h:mm tt}";
+    public string TimeRange => Start.Date == End.Date ? $"{Start:h:mm tt} to {End:h:mm tt}" : $"{Start:MMMM d, yyyy, h:mm tt} to {End:MMMM d, yyyy, h:mm tt}";
 
     public string BannerFallback => EventImages.DefaultBanner;
 }

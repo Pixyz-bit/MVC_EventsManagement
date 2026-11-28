@@ -10,7 +10,7 @@
     var status = ev.Status == "Upcoming" && !Model.CanManage ? "Completed" : ev.Status;
     var token = Convert.ToBase64String(ev.Version);
     var focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-campus-focus";
-    string Date(DateOnly date) => date.ToString("MMM d, yyyy", CultureInfo.InvariantCulture);
+    string Date(DateOnly date) => date.ToString("MMMM d, yyyy", CultureInfo.InvariantCulture);
 }
 <main class="w-full px-4 pt-6 pb-8 sm:px-6 sm:pt-7 lg:px-8">
     <a asp-route="@(fromHistory ? "AdminEventHistory" : "AdminEvents")" class="@focus mb-5 inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-semibold text-campus-muted hover:text-campus-action"><span aria-hidden="true">←</span> @(fromHistory ? "Back to history" : "Back to events")</a>

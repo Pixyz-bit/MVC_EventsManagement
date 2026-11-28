@@ -19,7 +19,7 @@
     const string eventColumns = "xl:grid-cols-[5rem_repeat(3,minmax(0,1fr))_6rem_4rem]";
     const string directoryRoute = "AdminEvents";
     const string createRoute = "AdminCreateEvent";
-    string DisplayDate(DateOnly date) => date.ToString("MMM d, yyyy", CultureInfo.InvariantCulture);
+    string DisplayDate(DateOnly date) => date.ToString("MMMM d, yyyy", CultureInfo.InvariantCulture);
     string DateValue(DateOnly date) => date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
 }
 
