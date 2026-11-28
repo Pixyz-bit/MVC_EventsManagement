@@ -37,6 +37,8 @@ Create Event now shares Event Directory's responsive page padding and heading/su
 
 ## Current handoff
 
+User Directory totals are now four bordered quick-filter boxes with global counts, Filter/Selected cues and keyboard focus. They reset keyword/academic filters and paging to show the selected account cohort. Tailwind, Release publish and design scanning pass; the local preview is refreshed. Browser visual/mobile review remains pending. See [design](../DESIGN.md) and [testing](TESTING.md).
+
 User Directory now uses Gmail-style range/arrow pagination; CSV export UI, routes and generation code are removed by request. Import/template remain. Tailwind, Release publish, design checks and seven targeted HTTP/SQL regressions pass; the local preview is refreshed. Administrator visual/mobile review and multi-page traversal remain unverified. See [design](../DESIGN.md), [functional specification](FUNCTIONAL_SPEC.md) and [testing](TESTING.md).
 
 The latest student spacing refinement distributes card title/metadata/actions evenly and separates empty-state heading/message/browse action. Release publish/design checks and desktop/320px card bounds pass. The live preview is refreshed; empty-state rendered verification remains pending because the signed-in preview account has registrations. See [design](../DESIGN.md) and [testing](TESTING.md).

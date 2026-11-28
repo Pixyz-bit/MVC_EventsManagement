@@ -717,6 +717,20 @@ public sealed class AuthenticationTests : IAsyncLifetime
         Assert.Contains("aria-label=\"Previous page\"", html); Assert.Contains("aria-label=\"Next page\"", html);
         Assert.Equal(2, Regex.Matches(html, "class=\"directory-page-arrow\" disabled").Count);
         Assert.DoesNotContain("Export CSV", html);
+        var quickFilters = Regex.Matches(html, "<a\\b[^>]*class=\"directory-summary-filter\"[^>]*>[\\s\\S]*?</a>");
+        Assert.Equal(4, quickFilters.Count);
+        foreach (Match quickFilter in quickFilters)
+        {
+            var url = WebUtility.HtmlDecode(Regex.Match(quickFilter.Value, "href=\"([^\"]+)\"").Groups[1].Value);
+            Assert.DoesNotContain("q=", url); Assert.DoesNotContain("college=", url); Assert.DoesNotContain("program=", url); Assert.DoesNotContain("campus=", url);
+            Assert.Contains("page=1", url);
+            var filteredPage = await client.GetStringAsync(url);
+            Assert.Contains("class=\"directory-summary-filter\" aria-current=\"true\"", filteredPage);
+            var filteredRows = Regex.Match(filteredPage, @"<tbody[\\s\\S]*?</tbody>").Value;
+            if (quickFilter.Value.Contains("Active administrators")) { Assert.Contains("role=Admin", url); Assert.Contains("status=Active", url); Assert.DoesNotContain(_studentEmail, filteredRows); }
+            if (quickFilter.Value.Contains("Active students")) { Assert.Contains("role=Student", url); Assert.Contains("status=Active", url); Assert.DoesNotContain(_adminEmail, filteredRows); }
+            if (quickFilter.Value.Contains("Inactive accounts")) { Assert.Contains("status=Inactive", url); Assert.DoesNotContain(_studentEmail, filteredRows); Assert.DoesNotContain(_adminEmail, filteredRows); }
+        }
         var link = WebUtility.HtmlDecode(Regex.Match(html, "href=\"([^\"]+)\"[^>]*>View</a>").Groups[1].Value); Assert.Contains("college=Computing", link); Assert.Contains("campus=Main", link);
         var empty = await client.GetStringAsync("/admin/users?q=missing-" + Guid.NewGuid().ToString("N"));
         Assert.Contains("0–0 of 0", empty);

@@ -21,12 +21,16 @@
     {
         <p role="status" class="mt-5 rounded-lg bg-emerald-50 p-4 text-sm text-emerald-800">@message</p>
     }
-    <dl class="mt-6 grid grid-cols-2 gap-4 border-y border-campus-line py-4 md:grid-cols-4">
-        @foreach (var (label, count) in new[] { ("Total accounts", Model.Total), ("Active administrators", Model.Admins), ("Active students", Model.Students), ("Inactive accounts", Model.Inactive) })
+    <nav aria-label="Quick account filters" class="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        @foreach (var (label, count, role, status) in new[] { ("Total accounts", Model.Total, "", ""), ("Active administrators", Model.Admins, "Admin", "Active"), ("Active students", Model.Students, "Student", "Active"), ("Inactive accounts", Model.Inactive, "", "Inactive") })
         {
-            <div><dt class="text-xs text-campus-muted">@label</dt><dd class="mt-1 text-2xl font-bold tabular-nums">@count</dd></div>
+            var selected = Model.Role == role && Model.Status == status && Model.Q.Length == 0 && Model.College.Length == 0 && Model.Program.Length == 0 && Model.Campus.Length == 0;
+            <a asp-route="AdminUserDirectory" asp-route-role="@role" asp-route-status="@status" asp-route-page="1" class="directory-summary-filter" aria-current="@(selected ? "true" : null)" aria-label="@label: @count. Filter users">
+                <span class="text-xs font-medium text-campus-muted">@label</span>
+                <span class="flex items-end justify-between gap-2"><span class="text-2xl font-bold tabular-nums">@count.ToString("N0")</span><span class="directory-summary-filter-hint">@(selected ? "Selected" : "Filter")<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></span></span>
+            </a>
         }
-    </dl>
+    </nav>
     <section aria-label="User directory" class="mt-6 rounded-xl border border-campus-line">
         <form asp-route="AdminUserDirectory" method="get" id="user-filter-form" role="search" class="relative grid grid-cols-2 items-end gap-3 p-4 sm:grid-cols-[minmax(0,1fr)_auto_auto]">
             <div class="col-span-2 min-w-0 sm:col-span-1"><label for="account-search" class="event-label">Search users</label><input id="account-search" name="q" type="search" value="@Model.Q" maxlength="150" class="event-input h-12" placeholder="Email, name or student ID" /></div>

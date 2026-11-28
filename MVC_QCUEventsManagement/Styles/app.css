@@ -32,6 +32,12 @@
 }
 
 @layer components {
+  .directory-summary-filter { display: flex; min-width: 0; flex-direction: column; gap: .75rem; border: 1px solid var(--color-campus-line); border-radius: .75rem; padding: 1rem; color: var(--color-campus-navy); background: white; }
+  .directory-summary-filter:hover { background: var(--color-campus-input); border-color: var(--color-campus-action); }
+  .directory-summary-filter[aria-current="true"] { border-color: var(--color-campus-action); background: var(--color-campus-input); }
+  .directory-summary-filter:focus-visible { outline: 2px solid var(--color-campus-focus); outline-offset: 3px; }
+  .directory-summary-filter-hint { display: inline-flex; align-items: center; gap: .25rem; font-size: .75rem; font-weight: 600; color: var(--color-campus-action); }
+  .directory-summary-filter-hint svg { width: .875rem; height: .875rem; }
   .directory-page-arrow { display: inline-flex; width: 2.75rem; height: 2.75rem; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 50%; color: var(--color-campus-navy); }
   .directory-page-arrow svg { width: 1.125rem; height: 1.125rem; }
   .directory-page-arrow:hover { background: var(--color-campus-input); }
