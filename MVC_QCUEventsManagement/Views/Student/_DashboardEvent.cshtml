@@ -56,7 +56,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                 <path d="M6 12V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v7M4 10v7h16v-7M6 17v4m12-4v4M4 13h16"></path>
             </svg>
-            <span><strong>@Model.SeatsAvailable.ToString("N0")</strong> of @Model.Capacity.ToString("N0") seats available</span>
+            <span><strong>@Model.SeatsAvailable.ToString("N0")</strong> / @Model.Capacity.ToString("N0") seats available</span>
         </div>
 
         @if (registered)
