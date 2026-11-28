@@ -23,13 +23,21 @@
         <!-- Event Title: Prominent, Crisp, High-Contrast -->
         <h3 class="card-event-name">@Model.Title</h3>
 
-        <!-- Location Line with Pin Icon -->
-        <div class="card-meta-line">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-            </svg>
-            <span>@Model.Venue</span>
+        <!-- Venue and available seats share one compact row. -->
+        <div class="card-venue-seating">
+            <div class="card-meta-line card-venue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span title="@Model.Venue">@Model.Venue</span>
+            </div>
+            <div class="card-meta-line card-seating" aria-label="@Model.SeatsAvailable of @Model.Capacity seats available">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <path d="M6 12V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v7M4 10v7h16v-7M6 17v4m12-4v4M4 13h16"></path>
+                </svg>
+                <span><strong>@Model.SeatsAvailable.ToString("N0")</strong>/@Model.Capacity.ToString("N0") seats</span>
+            </div>
         </div>
 
         <!-- Date Line with Calendar Icon -->
@@ -50,13 +58,6 @@
                 <polyline points="12 6 12 12 16 14"></polyline>
             </svg>
             <span>@Model.TimeRange</span>
-        </div>
-
-        <div class="card-meta-line card-seating">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                <path d="M6 12V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v7M4 10v7h16v-7M6 17v4m12-4v4M4 13h16"></path>
-            </svg>
-            <span><strong>@Model.SeatsAvailable.ToString("N0")</strong> / @Model.Capacity.ToString("N0") seats available</span>
         </div>
 
         @if (registered)
