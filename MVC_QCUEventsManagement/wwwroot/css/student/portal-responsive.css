@@ -255,7 +255,7 @@
     .auth-page *, .user-portal *, .auth-page *::before, .user-portal *::before { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
-/* Square event tiles; the content sizes the body, leaving the banner the remaining space. */
+/* Square event tiles with a full-width banner occupying 20% of the card height. */
 .user-dashboard :is(.events-grid, .registered-cards-grid) {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 420px));
 }
@@ -263,7 +263,7 @@
     aspect-ratio: 1 / 1;
     align-self: start;
     display: grid;
-    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-rows: 20% minmax(0, 1fr);
     min-width: 0;
 }
 .user-dashboard .event-promo-banner { height: 100%; min-height: 0; aspect-ratio: auto; }
@@ -328,11 +328,11 @@
 #modalEventDetails .modal-body-content { grid-column: 2; grid-row: 1; gap: 20px; padding: 26px 28px 22px; scrollbar-gutter: auto; }
 #modalEventDetails .modal-event-title { padding-right: 30px; font-size: 1.4rem; line-height: 1.35; text-transform: none; }
 #modalEventDetails .modal-specs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border-subtle); margin: 0; }
-#modalEventDetails .modal-spec-card { padding: 0; border: 0; background: transparent; border-radius: 0; }
+#modalEventDetails .modal-spec-card { padding: 0; border: 0; background: transparent; border-radius: 0; gap: 0; }
 #modalEventDetails .modal-spec-card:hover { transform: none; box-shadow: none; background: transparent; }
 #modalEventDetails .modal-spec-label { margin-bottom: 5px; font-family: var(--font-sans); font-size: .72rem; font-weight: 500; color: var(--text-secondary); text-transform: none; letter-spacing: 0; }
 #modalEventDetails .modal-spec-val { margin: 0; font-size: .9rem; line-height: 1.5; }
-#modalEventDetails .modal-spec-sub { margin: 4px 0 0; font-size: .78rem; line-height: 1.5; }
+#modalEventDetails .modal-spec-sub { margin: 2px 0 0; font-size: .78rem; line-height: 1.5; }
 #modalEventDetails .modal-desc-block { background: transparent; border: 0; padding: 0; border-radius: 0; }
 #modalEventDetails .modal-desc-heading { margin: 0 0 6px; font-family: var(--font-sans); color: var(--text-primary); font-size: .85rem; text-transform: none; letter-spacing: 0; }
 #modalEventDetails .modal-desc-text { font-size: .82rem; line-height: 1.7; }
