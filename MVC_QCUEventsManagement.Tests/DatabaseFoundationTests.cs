@@ -752,11 +752,9 @@ public sealed class DatabaseFoundationTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task Student_csv_rejects_wrong_schema_and_oversized_batches_before_writes_and_exports_safe_cells()
+    public async Task Student_csv_rejects_wrong_schema_and_oversized_batches_before_writes()
     {
-        var service = StudentDirectoryService(); var csv = new StudentCsvService(service); var input = DirectoryInput(); input.FirstName = "=FORMULA()"; await service.CreateAsync(input, default);
-        var exported = System.Text.Encoding.UTF8.GetString(await service.ExportAsync(new() { Q = input.StudentId }, default));
-        Assert.Contains("'=" , exported); Assert.Contains("BirthDate(MM/dd/yyyy)", exported); Assert.DoesNotContain(input.Password!, exported); Assert.DoesNotContain("PasswordHash", exported);
+        var service = StudentDirectoryService(); var csv = new StudentCsvService(service);
         using var wrong = new MemoryStream(System.Text.Encoding.UTF8.GetBytes("wrong,header\r\n"));
         await Assert.ThrowsAsync<System.ComponentModel.DataAnnotations.ValidationException>(() => csv.ImportAsync(wrong, "Fixture-import-password!", default));
         var many = StudentCsvService.Header + "\r\n" + string.Concat(Enumerable.Repeat("x,a,,b,Female,San Bartolome,College of Computer Studies,BSIT,x@example.test,2005-04-14\r\n", 201));

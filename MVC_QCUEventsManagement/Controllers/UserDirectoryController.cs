@@ -86,16 +86,6 @@ public sealed class UserDirectoryController(AccountManagementService accounts, S
         }
     }
 
-    [HttpGet("admin/users/export", Name = "AdminUserExport")]
-    [HttpGet("admin/accounts/export")]
-    [HttpGet("admin/students/export")]
-    public async Task<IActionResult> Export([FromQuery] UserDirectoryQuery query, CancellationToken ct)
-    {
-        if (Request.Path == "/admin/students/export" && query.Role is null) query.Role = "Student";
-        try { return File(await accounts.ExportAsync(query.Q, query.Role, query.Status, ct, query.College, query.Program, query.Campus), "text/csv; charset=utf-8", "user-directory.csv"); }
-        catch (ValidationException ex) { return BadRequest(ex.Message); }
-    }
-
     [HttpGet("admin/users/template", Name = "AdminUserTemplate")]
     [HttpGet("admin/students/template")]
     public IActionResult Template() => File(System.Text.Encoding.UTF8.GetBytes(StudentCsvService.Header + "\r\n"), "text/csv; charset=utf-8", "student-import-template.csv");

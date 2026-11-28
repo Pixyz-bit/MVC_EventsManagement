@@ -1,6 +1,5 @@
 using System.ComponentModel.DataAnnotations;
 using System.Data;
-using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -191,21 +190,4 @@ public sealed class AccountManagementService(ApplicationDbContext db, StudentSer
         s.LastName != input.LastName || s.Gender != input.Gender || s.CampusBranch != input.Campus ||
         s.Department != input.College || s.Program != input.Program;
 
-    public async Task<byte[]> ExportAsync(string? q, string? role, string? status, CancellationToken ct,
-        string? college = null, string? program = null, string? campus = null)
-    {
-        var rows = await Filter(db.Users.AsNoTracking(), Normalize(q), role ?? "", status ?? "", Normalize(college), Normalize(program), Normalize(campus)).Include(u => u.Student)
-            .OrderBy(u => u.UserId).Take(10001).ToListAsync(ct);
-        if (rows.Count > 10000) throw new ValidationException("Narrow the filters to export at most 10,000 accounts.");
-        var csv = new StringBuilder("UserId,Email,Role,AccountStatus,StudentId,FullName,Gender,CampusBranch,Department,Program,FirstName,MiddleName,LastName,BirthDate(MM/dd/yyyy)\r\n");
-        foreach (var u in rows)
-        {
-            var s = u.Student;
-            var name = s is null ? null : string.Join(" ", new[] { s.FirstName, s.MiddleName, s.LastName }.Where(n => !string.IsNullOrWhiteSpace(n)));
-            csv.AppendJoin(',', new[] {u.UserId.ToString(CultureInfo.InvariantCulture), u.Email, u.Role, u.IsActive ? "Active" : "Inactive", s?.StudentId,
-                name, s?.Gender, s?.CampusBranch, s?.Department, s?.Program, s?.FirstName, s?.MiddleName, s?.LastName,
-                s?.BirthDate?.ToString("MM/dd/yyyy", CultureInfo.InvariantCulture) }.Select(StudentService.CsvCell)).Append("\r\n");
-        }
-        return Encoding.UTF8.GetPreamble().Concat(Encoding.UTF8.GetBytes(csv.ToString())).ToArray();
-    }
 }

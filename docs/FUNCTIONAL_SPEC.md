@@ -69,13 +69,9 @@ Acceptance: verify new-account hashes, incorrect passwords, malformed hashes, sa
 
 Acceptance: invalid email/profile causes full rollback; forged IDs cannot bypass guards; concurrent changes cannot remove the last active admin. No persisted account-photo field/write was found in the five-table schema/current account save handler; an unused upload control is not a completed feature.
 
-### ACCOUNT-02: Account CSV export
+### ACCOUNT-02: Account CSV export (removed)
 
-- [x] Export current filtered accounts with columns UserId,Email,Role,AccountStatus,StudentId,FullName,Gender,CampusBranch,Department,Program,FirstName,MiddleName,LastName,BirthDate(MM/dd/yyyy). Apply the same filters as the list and never export passwords.
-
-Acceptance: filtered counts match, quoted/Unicode fields round-trip, and spreadsheet formula payload handling is deliberate.
-
-Evidence: AccountManagement.aspx/.cs; UserRepository.SaveManagedAccount/CreateAdminUser/GetAllUsers/GetAccountStatistics; StudentRepository.SaveManagedProfile; related SQL.
+Removed by request on 2026-11-28. User Directory has no Export CSV button, download endpoints (including account/student aliases), or export-generation service methods. CSV import and template download remain supported.
 
 ## Event management
 
@@ -123,7 +119,7 @@ Evidence: AdminEvents/CreateEvent/EventDetails.aspx/.cs; EventModel; EventCancel
 
 ### STUDENT-01: Student directory
 
-- [x] `/admin/users?role=Student` provides student ID/full-name/email search, college/program/campus/status filters, reset and 25-row paging within User Directory; the shared View dialog edits profiles, account state/role and an optional replacement password in one protected save. `/admin/students` remains an alias to the same page. College selection controls program choices. Rows include account email, student identity, academic placement, role and access status; birthdate and gender remain in the profile dialog.
+- [x] `/admin/users?role=Student` provides student ID/full-name/email search, college/program/campus/status filters, reset and 25-row paging within User Directory (visible first–last of total range, previous/next arrows disabled at the boundaries, and filters retained across pages); the shared View dialog edits profiles, account state/role and an optional replacement password in one protected save. `/admin/students` remains an alias to the same page. College selection controls program choices. Rows include account email, student identity, academic placement, role and access status; birthdate and gender remain in the profile dialog.
 - [x] Add requires student ID, institutional email, first/last names and valid birthdate in the page flow; middle name is optional. Preserve gender/campus/department/program/state. Reject duplicate IDs/emails. Edit preserves the student identity and registration history. Birthdate may remain absent when editing an existing profile; supplied dates must be from 1900 through yesterday in Philippine time.
 - [x] Year and section belong to event registrations, not current StudentTable. Student profile explains year is selected during event registration.
 - [x] Approved credential change: Admin explicitly supplies a 15–128 character password for creation/import/reset. Birthdate-derived passwords and success-feedback credential display are removed. Import uses the supplied initial password with a fresh salted hash per account. Passwords are never selected into profile/CSV output.
@@ -138,7 +134,7 @@ Acceptance: no orphan account/profile on failure; duplicate prevention survives 
 - [x] CSV skips header/blank lines, requires ID/first/last/email, rejects existing IDs/emails, and processes rows independently. Preserve valid rows when others fail; report accurate success/failure counts and row errors.
 - [x] Imported blank gender/campus defaults to Not Specified/San Bartolome. Blank imported birthdate remains null; malformed dates fail that row. Dates never determine credentials.
 - [x] Replace line.Split(',') with proper CSV parsing and header/schema validation; support accepted formats and quoted/Unicode content. Count success only when persistence succeeds.
-- [x] User Directory uses the combined account export defined in ACCOUNT-02, including separate student names and birthdate to retain the former student export information. This export differs from the student import template and is not directly re-importable. Formula-like CSV cell prefixes are escaped for spreadsheet safety. Uploads are limited to 2 MB/200 rows and exports to 10,000 filtered records; over-limit files are rejected before import writes.
+- [x] CSV import/template download remain available with a 2 MB/200-row upload limit; over-limit files are rejected before import writes. CSV export was removed by the 2026-11-28 scope revision in ACCOUNT-02.
 
 Acceptance: template and both roster formats work; quotes/commas/Unicode, blank/malformed/duplicate rows and partial success are accurate; failed rows leave no orphan accounts.
 

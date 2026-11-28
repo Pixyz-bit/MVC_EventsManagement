@@ -1,7 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Data;
 using System.Security.Cryptography;
-using System.Text;
 using System.Text.Json;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
@@ -90,14 +89,4 @@ public sealed class StudentService(ApplicationDbContext db, IPasswordHasher<User
         else throw new ValidationException("Unknown student operation.");
         await db.SaveChangesAsync(ct); if (transaction is not null) await transaction.CommitAsync(ct);
     }
-    public async Task<byte[]> ExportAsync(StudentDirectoryQuery query, CancellationToken ct)
-    {
-        var rows = await Filter(query).Include(s => s.User).OrderBy(s => s.StudentId).Take(10001).ToListAsync(ct);
-        if (rows.Count > 10000) throw new ValidationException("Narrow the filters to export at most 10,000 students.");
-        var csv = new StringBuilder("StudentId,FullName,FirstName,MiddleName,LastName,Gender,CampusBranch,Department,Program,Email,BirthDate(MM/dd/yyyy),AccountStatus\r\n");
-        foreach (var s in rows) csv.AppendLine(string.Join(",", new[] { s.StudentId, string.Join(" ", new[] { s.FirstName, s.MiddleName, s.LastName }.Where(v => !string.IsNullOrWhiteSpace(v))), s.FirstName, s.MiddleName, s.LastName, s.Gender, s.CampusBranch, s.Department, s.Program, s.User.Email, s.BirthDate?.ToString("MM/dd/yyyy", System.Globalization.CultureInfo.InvariantCulture), s.User.IsActive ? "Active" : "Inactive" }.Select(CsvCell)));
-        return Encoding.UTF8.GetPreamble().Concat(Encoding.UTF8.GetBytes(csv.ToString())).ToArray();
-    }
-
-    internal static string CsvCell(string? value) { value ??= ""; if (value.TrimStart().FirstOrDefault() is '=' or '+' or '-' or '@' || value.StartsWith('\t') || value.StartsWith('\r')) value = "'" + value; return "\"" + value.Replace("\"", "\"\"") + "\""; }
 }

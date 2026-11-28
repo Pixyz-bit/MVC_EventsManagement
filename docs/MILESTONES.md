@@ -37,6 +37,8 @@ Create Event now shares Event Directory's responsive page padding and heading/su
 
 ## Current handoff
 
+User Directory now uses Gmail-style range/arrow pagination; CSV export UI, routes and generation code are removed by request. Import/template remain. Tailwind, Release publish, design checks and seven targeted HTTP/SQL regressions pass; the local preview is refreshed. Administrator visual/mobile review and multi-page traversal remain unverified. See [design](../DESIGN.md), [functional specification](FUNCTIONAL_SPEC.md) and [testing](TESTING.md).
+
 The latest student spacing refinement distributes card title/metadata/actions evenly and separates empty-state heading/message/browse action. Release publish/design checks and desktop/320px card bounds pass. The live preview is refreshed; empty-state rendered verification remains pending because the signed-in preview account has registrations. See [design](../DESIGN.md) and [testing](TESTING.md).
 
 The latest 2026-11-28 student refinement sets the card banner/details to 40/60 and anchors View details at the lower right. Release publish, design scanning and desktop/320px browser measurements pass with no card overflow; mobile rendering was inspected. Modal date/time spacing and venue-only copy remain verified. See [design](../DESIGN.md) and [testing](TESTING.md).

@@ -28,8 +28,8 @@
         }
     </dl>
     <section aria-label="User directory" class="mt-6 rounded-xl border border-campus-line">
-        <form asp-route="AdminUserDirectory" method="get" id="user-filter-form" role="search" class="relative grid grid-cols-3 items-end gap-3 p-4 sm:grid-cols-[minmax(0,1fr)_auto_auto_auto]">
-            <div class="col-span-3 min-w-0 sm:col-span-1"><label for="account-search" class="event-label">Search users</label><input id="account-search" name="q" type="search" value="@Model.Q" maxlength="150" class="event-input h-12" placeholder="Email, name or student ID" /></div>
+        <form asp-route="AdminUserDirectory" method="get" id="user-filter-form" role="search" class="relative grid grid-cols-2 items-end gap-3 p-4 sm:grid-cols-[minmax(0,1fr)_auto_auto]">
+            <div class="col-span-2 min-w-0 sm:col-span-1"><label for="account-search" class="event-label">Search users</label><input id="account-search" name="q" type="search" value="@Model.Q" maxlength="150" class="event-input h-12" placeholder="Email, name or student ID" /></div>
             <button type="submit" class="event-secondary h-12">Search</button>
             <details id="user-filter-menu" class="directory-filter-menu user-directory-filter-menu min-w-0">
                 <summary class="event-secondary h-12 w-full cursor-pointer list-none">Filters @{ var activeFilters = new[] { Model.Role, Model.Status, Model.College, Model.Program, Model.Campus }.Count(s => s.Length > 0); } @if (activeFilters > 0) { <span class="rounded bg-blue-50 px-1.5 text-campus-action">@activeFilters</span> }</summary>
@@ -43,7 +43,6 @@
                     <div class="user-directory-filter-actions flex justify-end gap-2 border-t border-campus-line pt-3"><a asp-route="AdminUserDirectory" asp-route-q="@Model.Q" class="event-secondary">Reset</a><button id="user-apply-filters" type="submit" class="event-primary whitespace-nowrap">Apply filters</button></div>
                 </div>
             </details>
-            <a asp-route="AdminUserExport" asp-all-route-data="@Routes()" class="event-secondary h-12">Export CSV</a>
         </form>
         <div class="overflow-x-auto rounded-b-xl">
             <table class="block w-full text-left text-sm xl:table">
@@ -64,11 +63,24 @@
             </table>
         </div>
         @if (Model.Rows.Count == 0) { <p class="p-8 text-center text-sm text-campus-muted">No users match these filters. Try another search, reset filters, or add an account.</p> }
-        <nav aria-label="User pages" class="flex flex-wrap items-center justify-between gap-2 border-t border-campus-line p-4 text-xs text-campus-muted">
-            <span>@Model.Matches users · Page @Model.Page of @Model.Pages</span>
-            <div class="flex gap-2">
-                @if (Model.Page > 1) { <a asp-route="AdminUserDirectory" asp-route-q="@Model.Q" asp-route-role="@Model.Role" asp-route-status="@Model.Status" asp-route-college="@Model.College" asp-route-program="@Model.Program" asp-route-campus="@Model.Campus" asp-route-page="@(Model.Page - 1)" class="event-secondary">Previous</a> }
-                @if (Model.Page < Model.Pages) { <a asp-route="AdminUserDirectory" asp-route-q="@Model.Q" asp-route-role="@Model.Role" asp-route-status="@Model.Status" asp-route-college="@Model.College" asp-route-program="@Model.Program" asp-route-campus="@Model.Campus" asp-route-page="@(Model.Page + 1)" class="event-secondary">Next</a> }
+        <nav aria-label="User pages" class="flex items-center justify-end gap-3 border-t border-campus-line px-4 py-2 text-sm text-campus-muted">
+            @{ var firstUser = Model.Matches == 0 ? 0 : (Model.Page - 1) * 25 + 1; var lastUser = Model.Matches == 0 ? 0 : firstUser + Model.Rows.Count - 1; }
+            <span class="whitespace-nowrap tabular-nums" aria-label="Users @firstUser to @lastUser of @Model.Matches">@firstUser.ToString("N0")–@lastUser.ToString("N0") of @Model.Matches.ToString("N0")</span>
+            <div class="flex gap-1">
+                @foreach (var offset in new[] { -1, 1 })
+                {
+                    var label = offset < 0 ? "Previous page" : "Next page";
+                    var disabled = offset < 0 ? Model.Page <= 1 : Model.Page >= Model.Pages;
+                    var path = offset < 0 ? "M15 18l-6-6 6-6" : "M9 6l6 6-6 6";
+                    if (disabled)
+                    {
+                        <button type="button" class="directory-page-arrow" disabled aria-label="@label" title="@label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="@path" /></svg></button>
+                    }
+                    else
+                    {
+                        <a asp-route="AdminUserDirectory" asp-all-route-data="@Routes()" asp-route-page="@(Model.Page + offset)" class="directory-page-arrow" aria-label="@label" title="@label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="@path" /></svg></a>
+                    }
+                }
             </div>
         </nav>
     </section>

@@ -655,10 +655,10 @@ public sealed class AuthenticationTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task User_directory_combines_roles_creates_edits_and_exports_students_with_snapshot_protection()
+    public async Task User_directory_combines_roles_creates_and_edits_students_with_snapshot_protection()
     {
         using var anonymous = NewClient();
-        foreach (var path in new[] { "/admin/users", "/admin/users/template", "/admin/users/export" })
+        foreach (var path in new[] { "/admin/users", "/admin/users/template" })
         { using var response = await anonymous.GetAsync(path); Assert.StartsWith("/login?", RedirectPath(response)); }
         using var student = NewClient(); using var studentLogin = await SignInAsync(student, _studentEmail, _password);
         using var denied = await student.GetAsync("/admin/users"); Assert.StartsWith("/access-denied?", RedirectPath(denied));
@@ -688,7 +688,6 @@ public sealed class AuthenticationTests : IAsyncLifetime
         Assert.False(profile.User.IsActive); Assert.Equal(new DateOnly(2005, 5, 15), profile.BirthDate);
         Assert.Equal(PasswordVerificationResult.Success, new PasswordHasher<User>().VerifyHashedPassword(profile.User, profile.User.PasswordHash, _password + "new"));
         using var template = await client.GetAsync("/admin/users/template"); Assert.Contains(StudentCsvService.Header, await template.Content.ReadAsStringAsync());
-        var csv = await client.GetStringAsync("/admin/users/export?q=" + id); Assert.Contains(email, csv); Assert.DoesNotContain(_password, csv); Assert.Contains("Inactive", csv); Assert.Contains("05/15/2005", csv);
     }
 
     [Fact]
@@ -709,18 +708,20 @@ public sealed class AuthenticationTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task User_directory_filters_and_export_match_and_legacy_urls_use_the_same_page()
+    public async Task User_directory_filters_pagination_and_legacy_urls_work_without_export()
     {
         using var client = NewClient(); using var login = await SignInAsync(client, _adminEmail, _password);
         var filters = $"q={_studentId}&role=Student&status=Active&college=Computing&program=Information%20Technology&campus=Main";
         var html = await client.GetStringAsync("/admin/users?" + filters);
-        Assert.Contains(_studentEmail, html); Assert.Contains("Information Technology", html); Assert.Contains("1 users", html);
+        Assert.Contains(_studentEmail, html); Assert.Contains("Information Technology", html); Assert.Contains("1–1 of 1", html);
+        Assert.Contains("aria-label=\"Previous page\"", html); Assert.Contains("aria-label=\"Next page\"", html);
+        Assert.Equal(2, Regex.Matches(html, "class=\"directory-page-arrow\" disabled").Count);
+        Assert.DoesNotContain("Export CSV", html);
         var link = WebUtility.HtmlDecode(Regex.Match(html, "href=\"([^\"]+)\"[^>]*>View</a>").Groups[1].Value); Assert.Contains("college=Computing", link); Assert.Contains("campus=Main", link);
-        var exportLink = WebUtility.HtmlDecode(Regex.Match(html, "href=\"([^\"]+)\"[^>]*>Export CSV</a>").Groups[1].Value);
-        Assert.StartsWith("/admin/users/export?", exportLink); Assert.DoesNotContain("open=", exportLink);
-        Assert.Contains("college=Computing", exportLink); Assert.Contains("campus=Main", exportLink);
-        var csv = await client.GetStringAsync("/admin/users/export?" + filters); Assert.Contains(_studentEmail, csv); Assert.DoesNotContain(_adminEmail, csv); Assert.DoesNotContain("Password", csv);
-        var conflicting = await client.GetStringAsync("/admin/users/export?role=Admin&college=Computing"); Assert.DoesNotContain(_studentEmail, conflicting); Assert.DoesNotContain(_adminEmail, conflicting);
+        var empty = await client.GetStringAsync("/admin/users?q=missing-" + Guid.NewGuid().ToString("N"));
+        Assert.Contains("0–0 of 0", empty);
+        foreach (var path in new[] { "/admin/users/export", "/admin/accounts/export", "/admin/students/export" })
+        { using var removed = await client.GetAsync(path); Assert.Equal(HttpStatusCode.NotFound, removed.StatusCode); }
         foreach (var path in new[] { "/admin/accounts", "/admin/students" }) { var alias = await client.GetStringAsync(path); Assert.Contains("User Directory</h1>", alias); Assert.Contains("user-directory.js", alias); }
     }
 
@@ -830,10 +831,6 @@ public sealed class AuthenticationTests : IAsyncLifetime
             ("Editor.Active", "false"), ("Editor.Version", ReadVersion(await ownPage.Content.ReadAsStringAsync())),
             ("__RequestVerificationToken", csrf)));
         Assert.Contains("Your account must remain an active administrator", await deactivateSelf.Content.ReadAsStringAsync());
-        var csv = await client.GetStringAsync($"/admin/accounts/export?q={updatedEmail}&status=Inactive");
-        Assert.Contains(updatedEmail, csv);
-        Assert.DoesNotContain(_adminEmail, csv);
-        Assert.DoesNotContain("Password", csv);
     }
 
     [Fact]
