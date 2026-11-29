@@ -2,7 +2,7 @@
 
 Last updated: 2026-11-30 (Asia/Manila).
 
-The MVC Development preview on port 5314 uses `obj/directory-import-verify` with its matching published webroot and the web-project content root. On 2026-11-30, login and the compiled stylesheet returned HTTP 200. The Web Forms login was previously verified at `http://localhost:51717/Frontend/Login/Login.aspx` on 2026-11-25. Browser workflow results and the in-app PNG-download limitation are recorded in [testing](TESTING.md).
+The MVC Development preview on port 5314 uses `obj/roster-picker-verify` with its matching published webroot and the web-project content root. On 2026-11-30, login and the compiled stylesheet returned HTTP 200. The Web Forms login was previously verified at `http://localhost:51717/Frontend/Login/Login.aspx` on 2026-11-25. Browser workflow results and the in-app PNG-download limitation are recorded in [testing](TESTING.md).
 
 For the explicitly authorized dual-app local admin preview, run from the MVC repository root (both local apps/SQL catalogs must already exist):
 

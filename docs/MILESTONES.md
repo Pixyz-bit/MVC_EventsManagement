@@ -37,7 +37,7 @@ Create Event now shares Event Directory's responsive page padding and heading/su
 
 ## Current handoff
 
-User Directory totals are four bordered quick-filter links with labels, global counts and keyboard focus. The selected cohort uses the link's current-state styling. Development CSV imports now use each student's email when the batch password is blank. See [design](../DESIGN.md), [CSV-01](FUNCTIONAL_SPEC.md#csv-01-roster-exchange) and [testing](TESTING.md).
+User Directory totals are four bordered quick-filter links with labels, global counts and keyboard focus. The selected cohort uses the link's current-state styling. Development CSV imports use each student's email when the batch password is blank. The roster picker separates the Choose File button from the filename, verified at 320px and 1024px. See [design](../DESIGN.md), [CSV-01](FUNCTIONAL_SPEC.md#csv-01-roster-exchange) and [testing](TESTING.md).
 
 User Directory now uses Gmail-style range/arrow pagination; CSV export UI, routes and generation code are removed by request. Import/template remain. Tailwind, Release publish, design checks and seven targeted HTTP/SQL regressions pass; the local preview is refreshed. Administrator visual/mobile review and multi-page traversal remain unverified. See [design](../DESIGN.md), [functional specification](FUNCTIONAL_SPEC.md) and [testing](TESTING.md).
 

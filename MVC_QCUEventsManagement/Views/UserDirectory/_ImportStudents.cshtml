@@ -9,10 +9,10 @@
             <h2 id="student-import-title" class="text-xl font-bold">Import student roster</h2>
             <button type="button" data-close-user-dialog class="event-secondary">Close</button>
         </div>
-        <p class="mt-4 text-sm text-campus-muted">UTF-8 CSV · Up to 2 MB and 200 students per file. Valid rows are saved and invalid rows are reported separately.</p>
+        <p id="student-roster-help" class="mt-4 text-sm text-campus-muted">Up to 2 MB and 200 students per file. Valid rows are saved and invalid rows are reported separately.</p>
         <div class="mt-5">
             <label for="student-roster" class="event-label">Student roster (.csv) *</label>
-            <input id="student-roster" name="roster" type="file" accept=".csv,text/csv" required class="event-input" />
+            <input id="student-roster" name="roster" type="file" accept=".csv,text/csv" required aria-describedby="student-roster-help" class="event-input student-roster-file" />
         </div>
         <div class="mt-4">
             <label for="student-import-password" class="event-label">Batch password @(useEmailDefault ? "(Optional)" : "*")</label>
