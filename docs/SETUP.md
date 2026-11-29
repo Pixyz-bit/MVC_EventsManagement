@@ -1,8 +1,8 @@
 # Setup and deployment
 
-Last updated: 2026-11-28 (Asia/Manila).
+Last updated: 2026-11-30 (Asia/Manila).
 
-On 2026-11-25 both stopped local apps were restarted; SQL Server was already running. MVC login returned HTTP 200 at `http://localhost:5314/login`, and Web Forms login returned HTTP 200 at `http://localhost:51717/Frontend/Login/Login.aspx`. The MVC published executable now uses `obj/user-summary-verify` with its matching published webroot and the web-project content root, after the approved modal and shared-image update. Browser workflow results and the in-app PNG-download limitation are recorded in TESTING.md.
+The MVC Development preview on port 5314 uses `obj/directory-import-verify` with its matching published webroot and the web-project content root. On 2026-11-30, login and the compiled stylesheet returned HTTP 200. The Web Forms login was previously verified at `http://localhost:51717/Frontend/Login/Login.aspx` on 2026-11-25. Browser workflow results and the in-app PNG-download limitation are recorded in [testing](TESTING.md).
 
 For the explicitly authorized dual-app local admin preview, run from the MVC repository root (both local apps/SQL catalogs must already exist):
 
@@ -148,6 +148,6 @@ The scanner self-hosts the source-compatible html5-qrcode 2.3.8 bundle and Apach
 
 For local published-app checks, launch from the publish directory, or explicitly point `--webroot` at that publish directory's `wwwroot` when retaining the source content root. A publish static-asset manifest selects compressed files that are absent from the source webroot; mixing those locations returned empty JavaScript responses during the 2026-11-24 camera check. Starting the published executable from the web project with `--webroot` set to the absolute `obj/qr-camera-publish/wwwroot` path restored the complete scanner script (HTTP 200, 10,794 bytes). A successful page response alone does not verify its script delivery.
 
-Student Directory is available at /admin/students through the enabled sidebar. Admins can create/edit profiles and linked student accounts, change access or reset passwords, download the 10-column template, upload UTF-8 CSV (2 MB/200 rows maximum). User Directory CSV export and its legacy URL aliases have been removed. The legacy 12-column import header is supported; CSV export is unavailable. Creation/import/reset require an explicitly supplied 15–128 character password. No new package, schema migration or source-data import is required. Account Management is available at /admin/accounts. The Add new student and Batch CSV import actions use the Student Directory dialogs.
+Open User Directory at `/admin/users`. The `/admin/students` and `/admin/accounts` aliases also open the directory. Admins can create and edit profiles and accounts, change access, reset passwords, download the 10-column template and upload UTF-8 CSV up to 2 MB and 200 rows. The legacy 12-column import header is supported. For Development imports, leave the batch password blank to use each student's email. See [CSV-01](FUNCTIONAL_SPEC.md#csv-01-roster-exchange) for the password rules. No new package or schema migration is required.
 
 Sign in with a student account to open `/student`. The Web Forms-style dashboard links to enrollment, pass and account settings pages. Event banners use the existing EventImages configuration. The student layout serves its styles, fonts and QR/PNG libraries locally.

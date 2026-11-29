@@ -122,7 +122,7 @@ Evidence: AdminEvents/CreateEvent/EventDetails.aspx/.cs; EventModel; EventCancel
 - [x] `/admin/users?role=Student` provides student ID/full-name/email search, college/program/campus/status filters, reset and 25-row paging within User Directory (visible first–last of total range, previous/next arrows disabled at the boundaries, and filters retained across pages); the shared View dialog edits profiles, account state/role and an optional replacement password in one protected save. `/admin/students` remains an alias to the same page. College selection controls program choices. Rows include account email, student identity, academic placement, role and access status; birthdate and gender remain in the profile dialog.
 - [x] Add requires student ID, institutional email, first/last names and valid birthdate in the page flow; middle name is optional. Preserve gender/campus/department/program/state. Reject duplicate IDs/emails. Edit preserves the student identity and registration history. Birthdate may remain absent when editing an existing profile; supplied dates must be from 1900 through yesterday in Philippine time.
 - [x] Year and section belong to event registrations, not current StudentTable. Student profile explains year is selected during event registration.
-- [x] Approved credential change: Admin explicitly supplies a 15–128 character password for creation/import/reset. Birthdate-derived passwords and success-feedback credential display are removed. Import uses the supplied initial password with a fresh salted hash per account. Passwords are never selected into profile/CSV output.
+- [x] Admin explicitly supplies a 15–128 character password for manual creation and resets. CSV import follows CSV-01. All new passwords are stored as fresh salted hashes. Profile and CSV output omit password fields.
 - [x] Create linked account/profile atomically. Coordinate full student email/state/password updates rather than allowing partial success from the separate source UI calls.
 
 Acceptance: no orphan account/profile on failure; duplicate prevention survives concurrent requests; updated state/password is consistent across directory/account management; history remains linked.
@@ -133,6 +133,7 @@ Acceptance: no orphan account/profile on failure; duplicate prevention survives 
 - [x] Retain twelve-column legacy format: same first eight fields, then YearLevel,Section,Email,BirthDate. Ignore legacy year/section for profile persistence.
 - [x] CSV skips header/blank lines, requires ID/first/last/email, rejects existing IDs/emails, and processes rows independently. Preserve valid rows when others fail; report accurate success/failure counts and row errors.
 - [x] Imported blank gender/campus defaults to Not Specified/San Bartolome. Blank imported birthdate remains null; malformed dates fail that row. Dates never determine credentials.
+- [x] In Development, a blank batch password uses each new student's trimmed email as their initial password, preserving case. A supplied batch password applies to all new accounts in the upload. Other environments require a batch password. The 15–128 character password limit applies to either method.
 - [x] Replace line.Split(',') with proper CSV parsing and header/schema validation; support accepted formats and quoted/Unicode content. Count success only when persistence succeeds.
 - [x] CSV import/template download remain available with a 2 MB/200-row upload limit; over-limit files are rejected before import writes. CSV export was removed by the 2026-11-28 scope revision in ACCOUNT-02.
 
@@ -263,7 +264,7 @@ These are findings and implementation obligations, not completed fixes. Preserve
 | GAP-01 | Source live schema/browser verification was unavailable in M1; old database adoption is no longer required | New M2 schema verified; full workflow checks remain M4-M11 |
 | GAP-02 | Source duplicate booking check is outside SQL transaction | M2 adds verified filtered unique index/rowversion; M8 must still implement counter/booking transactions |
 | GAP-03 | Gate commit/admin void do not bind the target registration to selected event server-side | M8/M9 |
-| GAP-04 | Predictable source initial passwords, plaintext login fallback and inconsistent trim/reset checks | No imported users; M4/M6 use explicit new-account policy without plaintext fallback |
+| GAP-04 | Predictable source initial passwords, plaintext login fallback and inconsistent trim/reset checks | M4/M6 hash all passwords and apply the new-account policy in AUTH-02 and CSV-01 |
 | GAP-05 | Event/sponsor and some student edits can partially succeed; upload/sponsor errors may be swallowed | M5/M6 |
 | GAP-06 | CSV quoted fields/header/date handling and unchecked false return distort results | M6 |
 | GAP-07 | Source app local time and SQL GETDATE may differ | M2 implements tested Asia/Manila EventClock; future services must use it |

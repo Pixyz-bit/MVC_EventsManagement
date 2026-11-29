@@ -12,7 +12,7 @@ namespace MVC_QCUEventsManagement.Controllers;
 [Authorize(Roles = "Admin")]
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
 public sealed class UserDirectoryController(AccountManagementService accounts, StudentCsvService csv,
-    ILogger<UserDirectoryController> logger) : Controller
+    IWebHostEnvironment environment, ILogger<UserDirectoryController> logger) : Controller
 {
     private int ActorId => int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var id) ? id : 0;
 
@@ -99,8 +99,10 @@ public sealed class UserDirectoryController(AccountManagementService accounts, S
         {
             if (roster is null || roster.Length is 0 or > 2_097_152 || !string.Equals(Path.GetExtension(roster.FileName), ".csv", StringComparison.OrdinalIgnoreCase))
                 throw new ValidationException("Select a CSV file up to 2 MB.");
+            if (password is null && !environment.IsDevelopment())
+                throw new ValidationException("Enter an initial password for imported accounts.");
             await using var stream = roster.OpenReadStream();
-            report = await csv.ImportAsync(stream, password ?? "", ct);
+            report = await csv.ImportAsync(stream, password, ct);
         }
         catch (Exception ex) when (Handled(ex) || ex is System.Text.DecoderFallbackException)
         {

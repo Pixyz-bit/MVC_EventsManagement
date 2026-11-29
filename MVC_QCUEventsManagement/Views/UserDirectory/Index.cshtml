@@ -25,9 +25,9 @@
         @foreach (var (label, count, role, status) in new[] { ("Total accounts", Model.Total, "", ""), ("Active administrators", Model.Admins, "Admin", "Active"), ("Active students", Model.Students, "Student", "Active"), ("Inactive accounts", Model.Inactive, "", "Inactive") })
         {
             var selected = Model.Role == role && Model.Status == status && Model.Q.Length == 0 && Model.College.Length == 0 && Model.Program.Length == 0 && Model.Campus.Length == 0;
-            <a asp-route="AdminUserDirectory" asp-route-role="@role" asp-route-status="@status" asp-route-page="1" class="directory-summary-filter" aria-current="@(selected ? "true" : null)" aria-label="@label: @count. Filter users">
+            <a asp-route="AdminUserDirectory" asp-route-role="@role" asp-route-status="@status" asp-route-page="1" class="directory-summary-filter" aria-current="@(selected ? "true" : null)">
                 <span class="text-xs font-medium text-campus-muted">@label</span>
-                <span class="flex items-end justify-between gap-2"><span class="text-2xl font-bold tabular-nums">@count.ToString("N0")</span><span class="directory-summary-filter-hint">@(selected ? "Selected" : "Filter")<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></span></span>
+                <span class="text-2xl font-bold tabular-nums">@count.ToString("N0")</span>
             </a>
         }
     </nav>

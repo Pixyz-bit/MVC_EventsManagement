@@ -2,7 +2,7 @@
 
 Student cards now use compact square dimensions with available/total seating, and visible MVC dates use the full December 4, 2026 format. Release publish, 41 existing HTTP/SQL page regressions and narrow student-card/date rendering checks passed; native date entry remains browser-controlled. See DESIGN.md and TESTING.md.
 
-Last updated: 2026-11-28 (Asia/Manila).
+Last updated: 2026-11-30 (Asia/Manila).
 
 Login wallpaper now physically shifts right on desktop by occupying the rightmost 70% of the viewport, with a centered crop. The form and half-width fade retain their positions; mobile stays full-width. Tailwind, Release publish and live-browser bounds/render checks passed; see DESIGN.md and TESTING.md.
 
@@ -37,7 +37,7 @@ Create Event now shares Event Directory's responsive page padding and heading/su
 
 ## Current handoff
 
-User Directory totals are now four bordered quick-filter boxes with global counts, Filter/Selected cues and keyboard focus. They reset keyword/academic filters and paging to show the selected account cohort. Tailwind, Release publish and design scanning pass; the local preview is refreshed. Browser visual/mobile review remains pending. See [design](../DESIGN.md) and [testing](TESTING.md).
+User Directory totals are four bordered quick-filter links with labels, global counts and keyboard focus. The selected cohort uses the link's current-state styling. Development CSV imports now use each student's email when the batch password is blank. See [design](../DESIGN.md), [CSV-01](FUNCTIONAL_SPEC.md#csv-01-roster-exchange) and [testing](TESTING.md).
 
 User Directory now uses Gmail-style range/arrow pagination; CSV export UI, routes and generation code are removed by request. Import/template remain. Tailwind, Release publish, design checks and seven targeted HTTP/SQL regressions pass; the local preview is refreshed. Administrator visual/mobile review and multi-page traversal remain unverified. See [design](../DESIGN.md), [functional specification](FUNCTIONAL_SPEC.md) and [testing](TESTING.md).
 

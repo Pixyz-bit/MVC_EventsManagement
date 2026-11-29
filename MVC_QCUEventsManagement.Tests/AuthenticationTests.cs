@@ -721,6 +721,8 @@ public sealed class AuthenticationTests : IAsyncLifetime
         Assert.Equal(4, quickFilters.Count);
         foreach (Match quickFilter in quickFilters)
         {
+            Assert.DoesNotContain(">Filter", quickFilter.Value);
+            Assert.DoesNotContain(">Selected", quickFilter.Value);
             var url = WebUtility.HtmlDecode(Regex.Match(quickFilter.Value, "href=\"([^\"]+)\"").Groups[1].Value);
             Assert.DoesNotContain("q=", url); Assert.DoesNotContain("college=", url); Assert.DoesNotContain("program=", url); Assert.DoesNotContain("campus=", url);
             Assert.Contains("page=1", url);
@@ -778,17 +780,53 @@ public sealed class AuthenticationTests : IAsyncLifetime
         Assert.False(await db.Users.AnyAsync(u => u.Email == input.Email));
     }
 
-    [Fact]
-    public async Task Student_csv_endpoint_enforces_csrf_and_reports_real_partial_results_without_echoing_passwords()
+    [Theory]
+    [InlineData("Development", true)]
+    [InlineData("Development", false)]
+    [InlineData("Production", true)]
+    [InlineData("Production", false)]
+    public async Task Student_csv_endpoint_checks_csrf_and_applies_the_import_password_policy(string environment, bool useBatchPassword)
     {
-        using var client = NewClient(); using var login = await SignInAsync(client, _adminEmail, _password);
-        using var page = await client.GetAsync("/admin/users"); var csrf = await TokenAsync(page);
+        await using var factory = _factory.WithWebHostBuilder(web =>
+        {
+            web.UseEnvironment(environment);
+            web.UseSetting("ConnectionStrings:EventsDatabase", _connection.ConnectionString);
+        });
+        var clientOptions = new WebApplicationFactoryClientOptions { AllowAutoRedirect = false, BaseAddress = new Uri("https://localhost") };
+        using var client = factory.CreateClient(clientOptions);
+        using var login = await SignInAsync(client, _adminEmail, _password);
+        using var page = await client.GetAsync("/admin/users?open=import");
+        var csrf = await TokenAsync(page);
+        var importPage = await page.Content.ReadAsStringAsync();
+        var passwordField = Regex.Match(importPage, "<input id=\"student-import-password\"[^>]*>");
+        Assert.True(passwordField.Success);
+        Assert.Equal(environment == "Production", passwordField.Value.Contains(" required"));
         using var denied = await client.PostAsync("/admin/users/import", Form()); Assert.Equal(HttpStatusCode.BadRequest, denied.StatusCode);
-        var marker = Guid.NewGuid().ToString("N"); var csv = StudentCsvService.Header + $"\r\nCSV-{marker},Althea,,Navarro,Female,San Bartolome,College of Computer Studies,BSIT,{marker}@example.test,2005-04-14\r\nBAD-{marker},Lara,,Reyes,Female,San Bartolome,College of Computer Studies,BSIT,bad-{marker}@example.test,invalid-date\r\n";
-        using var upload = new MultipartFormDataContent(); upload.Add(new StringContent(csrf), "__RequestVerificationToken"); upload.Add(new StringContent(_password), "password"); upload.Add(new ByteArrayContent(System.Text.Encoding.UTF8.GetBytes(csv)), "roster", "students.csv");
+        var marker = Guid.NewGuid().ToString("N");
+        var email = $"{marker}@example.test";
+        var csv = StudentCsvService.Header + $"\r\nCSV-{marker},Althea,,Navarro,Female,San Bartolome,College of Computer Studies,BSIT, {email} ,2005-04-14\r\nBAD-{marker},Lara,,Reyes,Female,San Bartolome,College of Computer Studies,BSIT,bad-{email},invalid-date\r\n";
+        using var upload = new MultipartFormDataContent();
+        upload.Add(new StringContent(csrf), "__RequestVerificationToken");
+        if (useBatchPassword) upload.Add(new StringContent(_password), "password");
+        upload.Add(new ByteArrayContent(System.Text.Encoding.UTF8.GetBytes(csv)), "roster", "students.csv");
         using var response = await client.PostAsync("/admin/users/import", upload); Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        var html = await response.Content.ReadAsStringAsync(); Assert.Contains("1 created", html); Assert.Contains("1 errors", html); Assert.DoesNotContain(_password, html);
-        await using var db = CreateContext(); Assert.True(await db.Students.AnyAsync(s => s.StudentId == "CSV-" + marker)); Assert.False(await db.Users.AnyAsync(u => u.Email == "bad-" + marker + "@example.test"));
+        var html = await response.Content.ReadAsStringAsync();
+        Assert.DoesNotContain(_password, html);
+        await using var db = CreateContext();
+        Assert.False(await db.Users.AnyAsync(u => u.Email == "bad-" + email));
+        if (environment == "Production" && !useBatchPassword)
+        {
+            Assert.Contains("Enter an initial password for imported accounts.", html);
+            Assert.False(await db.Users.AnyAsync(u => u.Email == email));
+            return;
+        }
+
+        Assert.Contains("1 created", html);
+        Assert.Contains("1 errors", html);
+        Assert.True(await db.Students.AnyAsync(s => s.StudentId == "CSV-" + marker && s.User.Email == email));
+        using var student = factory.CreateClient(clientOptions);
+        using var studentLogin = await SignInAsync(student, email, useBatchPassword ? _password : email);
+        Assert.Equal("/student", RedirectPath(studentLogin));
     }
 
     [Fact]

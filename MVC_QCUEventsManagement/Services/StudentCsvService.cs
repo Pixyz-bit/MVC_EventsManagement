@@ -9,9 +9,9 @@ namespace MVC_QCUEventsManagement.Services;
 public sealed class StudentCsvService(StudentService students)
 {
     public const string Header = "StudentId,FirstName,MiddleName,LastName,Gender,CampusBranch,Department,Program,Email,BirthDate";
-    public async Task<StudentImportReport> ImportAsync(Stream stream, string password, CancellationToken ct)
+    public async Task<StudentImportReport> ImportAsync(Stream stream, string? password, CancellationToken ct)
     {
-        StudentService.ValidatePassword(password);
+        if (password is not null) StudentService.ValidatePassword(password);
         using var parser = new TextFieldParser(new StreamReader(stream, new UTF8Encoding(false, true), false)) { TextFieldType = FieldType.Delimited, HasFieldsEnclosedInQuotes = true, TrimWhiteSpace = false };
         parser.SetDelimiters(",");
         string[]? header;
@@ -35,7 +35,15 @@ public sealed class StudentCsvService(StudentService students)
                 if (!DateOnly.TryParseExact(dateText, new[] { "yyyy-MM-dd", "MM/dd/yyyy", "M/d/yyyy" }, CultureInfo.InvariantCulture, DateTimeStyles.None, out var date)) { errors.Add(new(row, "BirthDate must use yyyy-MM-dd or MM/dd/yyyy.")); continue; }
                 birth = date;
             }
-            inputs.Add((row, new() { StudentId = fields[0], FirstName = fields[1], MiddleName = fields[2], LastName = fields[3], Gender = string.IsNullOrWhiteSpace(fields[4]) ? "Not Specified" : fields[4].Trim(), Campus = string.IsNullOrWhiteSpace(fields[5]) ? "San Bartolome" : fields[5].Trim(), College = fields[6].Trim(), Program = fields[7].Trim(), Email = fields[old ? 10 : 8], BirthDate = birth, Password = password }));
+            var email = fields[old ? 10 : 8].Trim();
+            inputs.Add((row, new()
+            {
+                StudentId = fields[0], FirstName = fields[1], MiddleName = fields[2], LastName = fields[3],
+                Gender = string.IsNullOrWhiteSpace(fields[4]) ? "Not Specified" : fields[4].Trim(),
+                Campus = string.IsNullOrWhiteSpace(fields[5]) ? "San Bartolome" : fields[5].Trim(),
+                College = fields[6].Trim(), Program = fields[7].Trim(), Email = email, BirthDate = birth,
+                Password = password ?? email
+            }));
         }
         var created = 0;
         foreach (var (row, input) in inputs)
