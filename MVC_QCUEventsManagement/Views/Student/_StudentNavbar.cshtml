@@ -108,14 +108,9 @@
         </a>
 
         <div class="nav-user-bar">
-            <div class="nav-user-badge">
-                <div class="nav-user-avatar">
-                    @Model.Initials
-                </div>
-                <div class="nav-user-info">
-                    <span class="nav-user-name">@Model.Name</span>
-                    <span class="nav-user-id">[ @Model.Id ]</span>
-                </div>
+            <div class="profile-nav-identity">
+                <span class="nav-user-name">@Model.Name</span>
+                <span class="nav-user-id">@Model.Id</span>
             </div>
 
             <a href="@Url.RouteUrl("StudentDashboard")" class="nav-link-back" title="Return to Dashboard" aria-label="Return to dashboard">

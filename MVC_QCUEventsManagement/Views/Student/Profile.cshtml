@@ -62,70 +62,51 @@
          ══════════════════════════════════════════════════════════════ -->
     <div id="tabContentProfile" class="tab-content-panel active-tab" role="tabpanel" aria-labelledby="tabBtnProfile" tabindex="0">
         <div class="profile-card">
-            <div class="profile-card-header">
-                <div class="profile-section-title">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                        <circle cx="12" cy="7" r="4"></circle>
-                    </svg>
-                    <h2>Academic information</h2>
-                </div>
-                <span class="profile-record-badge">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                        <rect x="3" y="11" width="18" height="11" rx="2"></rect>
-                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                    </svg>
-                    Official record
-                </span>
+            <div class="profile-card-header student-record-header">
+                <h2>Academic information</h2>
+                <span class="profile-record-badge">Read-only</span>
+                <p>Contact your college dean or campus registrar to correct your record.</p>
             </div>
 
-            <div class="profile-card-body">
-                <!-- Verified Notice -->
-                <div class="verified-notice-box">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                    </svg>
-                    <span><strong>Verified Academic Record:</strong> This demographic information is synchronized with university registrar records and is strictly read-only. For updates or major corrections, please coordinate with your college dean or campus registrar.</span>
-                </div>
-
-                <dl class="academic-record">
-                    <div class="academic-record-field">
-                        <dt><span>Student ID</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></dt>
-                        <dd class="highlight-id">@Model.Identity.Id</dd>
-                    </div>
-                    <div class="academic-record-field">
-                        <dt><span>Campus branch</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></dt>
-                        <dd>@Model.Campus</dd>
-                    </div>
-                    <div class="academic-record-field">
-                        <dt><span>First name</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></dt>
-                        <dd>@Model.FirstName</dd>
-                    </div>
-                    <div class="academic-record-field">
-                        <dt><span>Middle name</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></dt>
-                        <dd>@(Model.MiddleName ?? "—")</dd>
-                    </div>
-                    <div class="academic-record-field">
-                        <dt><span>Last name</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></dt>
-                        <dd>@Model.LastName</dd>
-                    </div>
-                    <div class="academic-record-field">
-                        <dt><span>College / department</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></dt>
-                        <dd>@Model.Department</dd>
-                    </div>
-                    <div class="academic-record-field">
-                        <dt><span>Academic program</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></dt>
-                        <dd>@Model.Program</dd>
-                    </div>
-                    <div class="academic-record-field">
-                        <dt><span>Gender</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></dt>
-                        <dd>@Model.Gender</dd>
-                    </div>
-                    <div class="academic-record-field">
-                        <dt><span>Year level</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></dt>
-                        <dd>Selected during event registration</dd>
-                    </div>
-                </dl>
+            <div class="profile-card-body student-record-groups">
+                <section class="student-record-group" aria-labelledby="student-details-heading">
+                    <h3 id="student-details-heading">Student details</h3>
+                    <dl class="student-record-details">
+                        <div class="student-record-wide">
+                            <dt>Full name</dt>
+                            <dd class="student-record-name">@Model.Identity.Name</dd>
+                        </div>
+                        <div>
+                            <dt>Student ID</dt>
+                            <dd class="student-record-id">@Model.Identity.Id</dd>
+                        </div>
+                        <div>
+                            <dt>Gender</dt>
+                            <dd>@Model.Gender</dd>
+                        </div>
+                    </dl>
+                </section>
+                <section class="student-record-group" aria-labelledby="academic-placement-heading">
+                    <h3 id="academic-placement-heading">Academic placement</h3>
+                    <dl class="student-record-details">
+                        <div>
+                            <dt>Campus branch</dt>
+                            <dd>@Model.Campus</dd>
+                        </div>
+                        <div>
+                            <dt>Academic program</dt>
+                            <dd>@Model.Program</dd>
+                        </div>
+                        <div class="student-record-wide">
+                            <dt>College / department</dt>
+                            <dd>@Model.Department</dd>
+                        </div>
+                        <div class="student-record-wide">
+                            <dt>Year level</dt>
+                            <dd>Selected during event registration</dd>
+                        </div>
+                    </dl>
+                </section>
             </div>
         </div>
     </div>

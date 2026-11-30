@@ -196,7 +196,7 @@ Acceptance: cross-student access fails; known reference resolves correctly; forg
 
 ### PROFILE-01: Own profile/password
 
-- [x] Academic/account details are read-only. Password changes verify the current password and matching 15–128 character replacement, then save a fresh Identity hash.
+- [x] Academic/account details are read-only. The profile groups name, student ID and gender under Student details, and campus, program, college and year-level guidance under Academic placement. Password changes verify the current password and matching 15–128 character replacement, then save a fresh Identity hash.
 
 Acceptance: forged user IDs cannot affect another account; mismatch/wrong current password writes nothing; new password works and old fails after success.
 

@@ -1059,9 +1059,24 @@ public sealed class AuthenticationTests : IAsyncLifetime
     [Fact]
     public async Task Student_password_change_requires_the_current_password_and_updates_own_sign_in()
     {
+        await using (var db = CreateContext())
+        {
+            var student = await db.Students.SingleAsync(s => s.StudentId == _studentId);
+            student.FirstName = "Mikaela Grace";
+            student.MiddleName = "Reyes";
+            student.LastName = "Navarro";
+            student.CampusBranch = "San Bartolome";
+            student.Department = "College of Computer Studies and Information Systems";
+            await db.SaveChangesAsync();
+        }
         using var client = NewClient();
         using var login = await SignInAsync(client, _studentEmail, _password);
         using var profile = await client.GetAsync("/student/profile");
+        var profileHtml = await profile.Content.ReadAsStringAsync();
+        Assert.Contains("<dd class=\"student-record-name\">Mikaela Grace Reyes Navarro</dd>", profileHtml);
+        Assert.Contains("College of Computer Studies and Information Systems", profileHtml);
+        Assert.Contains("Selected during event registration", profileHtml);
+        Assert.DoesNotContain("nav-user-avatar", profileHtml);
         var csrf = await TokenAsync(profile);
         var newPassword = _password + "!updated";
         FormUrlEncodedContent PasswordChange(string current) => Form(("CurrentPassword", current), ("NewPassword", newPassword),
