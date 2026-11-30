@@ -28,8 +28,9 @@
         setText('modalEventDescription', event.caption);
         setText('modalRegStart', event.start);
         setText('modalRegEnd', event.end);
-        setText('modalRegStatusText', open ? 'Open for Enrolled Students' : event.status);
-        setText('modalEventSeats', `${event.seats} of ${event.capacity} seats remaining`);
+        const registrationStatus = event.status === 'Closed' ? 'Registration closed' : event.status;
+        setText('modalRegStatusText', open ? 'Open for Enrolled Students' : registrationStatus);
+        setText('modalEventSeats', `${event.seats}/${event.capacity}`);
         const capacity = Math.max(1, Number(event.capacity));
         const seats = Math.max(0, Math.min(Number(event.seats), capacity));
         get('modalCapacityBar').style.width = `${seats / capacity * 100}%`;

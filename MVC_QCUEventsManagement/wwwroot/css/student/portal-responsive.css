@@ -334,6 +334,7 @@
 #modalEventDetails .modal-close-btn:hover { transform: none; }
 #modalEventDetails .modal-status-badge-container { top: 20px; left: 20px; }
 #modalEventDetails .modal-capacity-summary { position: absolute; z-index: 2; bottom: 24px; left: 24px; right: 24px; }
+#modalEventDetails .modal-capacity-summary .modal-spec-label { display: block; }
 #modalEventDetails .modal-capacity-summary .modal-spec-val { margin: 12px 0; font-size: 1.5rem; line-height: 1.35; color: var(--accent-gold); }
 #modalEventDetails .modal-capacity-progress { margin: 16px 0; height: 5px; }
 #modalEventDetails .modal-capacity-bar { background: var(--accent-gold); }
@@ -359,7 +360,7 @@
     #modalEventDetails .event-modal-dialog { grid-template-columns: minmax(0, 1fr); grid-template-rows: 140px minmax(0, 1fr) auto; min-height: 0; max-height: calc(100dvh - 24px); }
     #modalEventDetails .modal-banner-header { grid-column: 1; grid-row: 1; }
     #modalEventDetails .modal-capacity-summary { left: auto; right: 20px; bottom: 16px; width: 60%; text-align: right; }
-    #modalEventDetails .modal-capacity-summary .modal-spec-label, #modalEventDetails .modal-capacity-progress { display: none; }
+    #modalEventDetails .modal-capacity-progress { display: none; }
     #modalEventDetails .modal-capacity-summary .modal-spec-val { font-size: 1rem; margin: 0; }
     #modalEventDetails .modal-body-content { grid-column: 1; grid-row: 2; padding: 20px; gap: 18px; }
     #modalEventDetails .modal-event-title { font-size: 1.2rem; padding: 0; }
