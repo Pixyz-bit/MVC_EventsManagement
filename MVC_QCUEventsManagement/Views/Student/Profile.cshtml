@@ -117,75 +117,65 @@
     <div id="tabContentSecurity" class="tab-content-panel" role="tabpanel" aria-labelledby="tabBtnSecurity" tabindex="0" hidden="hidden">
         <div class="profile-card">
             <div class="profile-card-header">
-                <div class="profile-section-title">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                        <rect x="3" y="11" width="18" height="11" rx="2"></rect>
-                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                    </svg>
-                    <h2>Account details</h2>
-                </div>
+                <h2>Account &amp; security</h2>
             </div>
-            <div class="profile-card-body">
-                <dl class="academic-record account-record">
-                    <div class="academic-record-field">
-                        <dt><span>Institutional email</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></dt>
-                        <dd>@Model.Email</dd>
-                    </div>
-                    <div class="academic-record-field">
-                        <dt><span>Account role</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></dt>
-                        <dd>Student</dd>
-                    </div>
-                    <div class="academic-record-field">
-                        <dt><span>Account status</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></dt>
-                        <dd>Active</dd>
-                    </div>
-                </dl>
+            <div class="profile-card-body student-record-groups">
+                <section class="student-record-group" aria-labelledby="account-details-heading">
+                    <h3 id="account-details-heading">Account details</h3>
+                    <dl class="student-record-details">
+                        <div class="student-record-wide">
+                            <dt>Sign-in email</dt>
+                            <dd>@Model.Email</dd>
+                        </div>
+                        <div>
+                            <dt>Role</dt>
+                            <dd>Student</dd>
+                        </div>
+                        <div>
+                            <dt>Status</dt>
+                            <dd class="student-account-status">Active</dd>
+                        </div>
+                    </dl>
+                </section>
 
-                <!-- Self-Service Password Change Section -->
-                <form asp-action="ChangePassword" method="post" class="security-sub-section">
-                    <div class="security-sub-header">
-                        <h3>Change password</h3>
-                        <span class="form-hint" id="passwordHint">Your new password must contain 15–128 characters.</span>
-                    </div>
+                <form asp-action="ChangePassword" method="post" class="student-record-group" aria-labelledby="change-password-heading">
+                    <h3 id="change-password-heading">Change password</h3>
 
                     @if (message is not null)
                     {
                         <div class="feedback-alert alert-success" role="status">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
-                        </svg>
-                        <div>
-                            @message
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                            <p>@message</p>
                         </div>
-                    </div>
                     }
 
                     @if (error is not null)
                     {
                         <div class="feedback-alert alert-error" role="alert">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <line x1="12" y1="8" x2="12" y2="12"></line>
-                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                        </svg>
-                        <div>
-                            @error
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="8" x2="12" y2="12"></line>
+                                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                            </svg>
+                            <p>@error</p>
                         </div>
-                    </div>
                     }
 
-                    <div class="form-grid-3 password-grid">
+                    <div class="password-fields">
                         <div class="form-group">
-                            <label class="form-label" for="CurrentPassword">Current password <span class="required-mark">*</span></label>
+                            <label class="form-label" for="CurrentPassword">Current password</label>
                             <input type="password" id="CurrentPassword" name="CurrentPassword" class="form-input" autocomplete="current-password" maxlength="128" required />
                         </div>
                         <div class="form-group">
-                            <label class="form-label" for="NewPassword">New password <span class="required-mark">*</span></label>
+                            <label class="form-label" for="NewPassword">New password</label>
                             <input type="password" id="NewPassword" name="NewPassword" class="form-input" autocomplete="new-password" maxlength="128" required aria-describedby="passwordHint" />
+                            <p class="form-hint" id="passwordHint">Use 15–128 characters.</p>
                         </div>
                         <div class="form-group">
-                            <label class="form-label" for="ConfirmPassword">Confirm new password <span class="required-mark">*</span></label>
+                            <label class="form-label" for="ConfirmPassword">Confirm new password</label>
                             <input type="password" id="ConfirmPassword" name="ConfirmPassword" class="form-input" autocomplete="new-password" maxlength="128" required />
                         </div>
                     </div>

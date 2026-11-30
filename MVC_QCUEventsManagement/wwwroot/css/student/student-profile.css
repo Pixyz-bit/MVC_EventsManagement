@@ -6,7 +6,7 @@
     --bg-input: #0d141e;
     --border-subtle: rgba(255, 255, 255, 0.08);
     --border-medium: rgba(255, 255, 255, 0.14);
-    --border-control: #425167;
+    --border-control: #60718a;
     --text-primary: #edf2f7;
     --text-secondary: #b7c2cf;
     --text-muted: #9daebf;
@@ -89,8 +89,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     padding: 20px 32px; background: var(--bg-surface-elevated); border-bottom: 1px solid var(--border-subtle);
     display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px;
 }
-.profile-section-title { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.profile-section-title > svg { width: 20px; height: 20px; flex-shrink: 0; color: var(--accent-gold); }
 .profile-card-header h2 { font-size: 1.05rem; font-weight: 800; line-height: 1.4; letter-spacing: -0.01em; color: #fff; }
 .student-record-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; }
 .student-record-header p { grid-column: 1 / -1; max-width: 65ch; color: var(--text-secondary); font-size: .875rem; }
@@ -107,42 +105,22 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .student-record-details dd { color: var(--text-primary); font-size: .925rem; font-weight: 650; overflow-wrap: anywhere; }
 .student-record-details .student-record-name { font-size: 1.1rem; font-weight: 750; }
 .student-record-details .student-record-id { color: var(--accent-gold); font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.student-record-details .student-account-status { color: #a7f3d0; }
 .student-record-wide { grid-column: 1 / -1; }
-.academic-record { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; }
-.academic-record-field {
-    min-width: 0; padding: 0.95rem 1.15rem; background: #0b101d;
-    border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 12px;
-    display: flex; flex-direction: column; gap: 0.35rem;
-}
-.academic-record-field dt {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    color: var(--text-muted); font: 700 0.72rem/1.5 var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em;
-}
-.academic-record-field dt svg { width: 13px; height: 13px; flex-shrink: 0; }
-.academic-record-field dd { color: #fff; font-size: 0.95rem; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
-.form-grid-2, .form-grid-3 { display: grid; gap: 24px; margin-bottom: 24px; }
-.form-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.form-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.profile-card-body > .form-grid-2:last-child { margin-bottom: 0; }
+.password-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .form-group { display: flex; flex-direction: column; min-width: 0; }
-.form-label { font-size: 0.88rem; font-weight: 700; color: #fff; margin-bottom: 0.55rem; }
-.required-mark { color: #fca5a5; }
+.form-label { margin-bottom: 6px; color: var(--text-primary); font-size: .875rem; font-weight: 650; }
 .form-input {
     width: 100%; min-width: 0; min-height: 44px; padding: 0.85rem 1.15rem;
-    background: var(--bg-surface-elevated); border: 1px solid var(--border-medium); border-radius: 10px;
+    background: var(--bg-surface-elevated); border: 1px solid var(--border-control); border-radius: 10px;
     color: #fff; font: 600 0.95rem/1.5 var(--font-sans); caret-color: var(--accent-gold);
     transition: border-color 150ms ease;
 }
 .form-input::placeholder { color: var(--text-muted); opacity: 1; }
 .form-input:hover:not([readonly]) { border-color: #70849b; }
 .form-input:focus-visible { border-color: var(--accent-gold); outline-offset: 2px; }
-.security-sub-section { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--border-subtle); }
-.security-sub-header { margin-bottom: 24px; }
-.security-sub-header h3 { font-size: 17px; line-height: 1.4; font-weight: 600; margin-bottom: 6px; }
-.form-hint { color: var(--text-secondary); font-size: 12px; }
-.password-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 720px; }
-.password-grid .form-group:first-child { grid-column: 1 / -1; max-width: 348px; }
-.password-actions { padding-top: 4px; }
+.form-hint { margin-top: 6px; color: var(--text-secondary); font-size: .8rem; }
+.password-actions { margin-top: 20px; }
 .btn-update-pwd {
     min-height: 44px; padding: 0.85rem 1.85rem; border: 1px solid var(--accent-gold); border-radius: 10px;
     background: var(--accent-gold-gradient); color: #090d16; font: 800 0.88rem var(--font-sans);
@@ -150,7 +128,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .btn-update-pwd:hover:not(:disabled) { background: linear-gradient(135deg, #ffe885 0%, #d97706 100%); border-color: #ffde59; }
 .btn-update-pwd:disabled { background: #334155; border-color: #334155; color: #bcc8d5; cursor: not-allowed; }
-.feedback-alert { display: flex; align-items: flex-start; gap: 12px; padding: 16px; border: 1px solid; border-radius: 8px; margin-bottom: 24px; font-size: 13px; }
+.feedback-alert { display: flex; align-items: flex-start; gap: 10px; padding: 12px; border: 1px solid; border-radius: 8px; margin-bottom: 16px; font-size: .875rem; }
 .feedback-alert svg { flex-shrink: 0; margin-top: 2px; }
 .alert-success { background: #10271f; border-color: #345e4b; color: #a7f3d0; }
 .alert-error { background: #2c1b22; border-color: #75444f; color: #fecdd3; }
@@ -160,7 +138,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     .profile-container { padding: 28px 20px 48px; }
     .profile-card-header { padding: 20px; }
     .profile-card-body { padding: 20px; }
-    .form-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 700px) {
     .student-record-groups { grid-template-columns: minmax(0, 1fr); gap: 20px; }
@@ -178,9 +155,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     .profile-tabs-nav { gap: 20px; }
     .tab-btn { font-size: 12px; gap: 6px; }
     .profile-card-header, .profile-card-body { padding: 20px 16px; }
-    .form-grid-2, .form-grid-3, .password-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-    .academic-record { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-    .password-grid .form-group:first-child { max-width: none; }
     .btn-update-pwd { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {

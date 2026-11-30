@@ -1077,6 +1077,8 @@ public sealed class AuthenticationTests : IAsyncLifetime
         Assert.Contains("College of Computer Studies and Information Systems", profileHtml);
         Assert.Contains("Selected during event registration", profileHtml);
         Assert.DoesNotContain("nav-user-avatar", profileHtml);
+        Assert.Contains("<dt>Sign-in email</dt>", profileHtml);
+        Assert.Contains("aria-labelledby=\"change-password-heading\"", profileHtml);
         var csrf = await TokenAsync(profile);
         var newPassword = _password + "!updated";
         FormUrlEncodedContent PasswordChange(string current) => Form(("CurrentPassword", current), ("NewPassword", newPassword),
@@ -1084,9 +1086,11 @@ public sealed class AuthenticationTests : IAsyncLifetime
         using var wrong = await client.PostAsync("/student/profile/password", PasswordChange("incorrect"));
         var rejected = await client.GetStringAsync(RedirectPath(wrong));
         Assert.Contains("current password is incorrect", rejected);
+        Assert.Contains("class=\"feedback-alert alert-error\" role=\"alert\"", rejected);
         using var saved = await client.PostAsync("/student/profile/password", PasswordChange(_password));
         var confirmation = await client.GetStringAsync(RedirectPath(saved));
         Assert.Contains("Your password was updated.", confirmation);
+        Assert.Contains("class=\"feedback-alert alert-success\" role=\"status\"", confirmation);
         using var oldSession = NewClient();
         using var oldLogin = await SignInAsync(oldSession, _studentEmail, _password);
         Assert.Equal(HttpStatusCode.OK, oldLogin.StatusCode);

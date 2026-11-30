@@ -40,7 +40,7 @@
     min-width: 0; max-width: 100%; overflow-wrap: anywhere;
 }
 .user-portal :is(.card-meta-line, .preview-meta-item) { align-items: flex-start; }
-.user-portal :is(.modal-spec-card, .meta-chip, .academic-record-field) { min-width: 0; }
+.user-portal :is(.modal-spec-card, .meta-chip) { min-width: 0; }
 .user-portal.user-profile .feedback-alert { position: static !important; width: 100% !important; max-width: none !important; box-shadow: none !important; }
 .user-portal :is(.event-modal-dialog, .cancel-modal-dialog, .modal-box) {
     max-height: calc(100dvh - 3rem);
@@ -180,10 +180,7 @@
     .user-registration .btn-primary-confirm { min-height: 48px; padding-inline: 12px; font-size: 0.8rem; }
     .user-profile .profile-tabs-nav { gap: 16px; }
     .user-profile .tab-btn { flex: 1; min-width: 0; }
-    .user-profile :is(.form-grid-2, .form-grid-3, .password-grid) { grid-template-columns: minmax(0, 1fr); }
-    .user-profile .password-grid .form-group:first-child { max-width: none; }
     .user-profile :is(.profile-card-header, .profile-card-body) { padding: 20px 16px; }
-    .user-profile .academic-record-field { padding: 14px; }
     .user-profile .btn-update-pwd { width: 100%; min-height: 48px; }
     .user-profile .profile-tabs-nav { position: sticky; top: var(--portal-header-height, 68px); z-index: 20; background: var(--bg-canvas); }
     .auth-page .app-toast-container,
