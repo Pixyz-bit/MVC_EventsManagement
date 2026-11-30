@@ -672,7 +672,7 @@ public sealed class AuthenticationTests : IAsyncLifetime
         Assert.Contains("action=\"/admin/users/import\"", html);
         Assert.Contains("href=\"/admin/users/template\"", html);
         var csrf = await TokenAsync(page); var id = "HTTP-" + Guid.NewGuid().ToString("N"); var email = $"http-{Guid.NewGuid():N}@example.test";
-        Dictionary<string,string> Fields() => new() { ["NewAccount.Role"] = "Student", ["NewAccount.StudentId"] = id, ["NewAccount.Email"] = email, ["NewAccount.FirstName"] = "Mikaela <test>", ["NewAccount.LastName"] = "Dizon", ["NewAccount.BirthDate"] = "2005-04-14", ["NewAccount.Gender"] = "Female", ["NewAccount.Campus"] = "San Bartolome", ["NewAccount.College"] = "College of Computer Studies", ["NewAccount.Program"] = "BSIT", ["NewAccount.Active"] = "true", ["NewAccount.Password"] = _password, ["__RequestVerificationToken"] = csrf };
+        Dictionary<string,string> Fields() => new() { ["NewAccount.Role"] = "Student", ["NewAccount.StudentId"] = id, ["NewAccount.Email"] = email, ["NewAccount.FirstName"] = "Mikaela <test>", ["NewAccount.MiddleName"] = "Reyes", ["NewAccount.LastName"] = "Dizon", ["NewAccount.BirthDate"] = "2005-04-14", ["NewAccount.Gender"] = "Female", ["NewAccount.Campus"] = "San Bartolome", ["NewAccount.College"] = "College of Computer Studies", ["NewAccount.Program"] = "BSIT", ["NewAccount.Active"] = "true", ["NewAccount.Password"] = _password, ["__RequestVerificationToken"] = csrf };
         using var missingCsrf = await client.PostAsync("/admin/users/create", Form()); Assert.Equal(HttpStatusCode.BadRequest, missingCsrf.StatusCode);
         using var created = await client.PostAsync("/admin/users/create", new FormUrlEncodedContent(Fields())); Assert.StartsWith("/admin/users", RedirectPath(created));
         var createdPage = await client.GetStringAsync(RedirectPath(created));
@@ -684,6 +684,7 @@ public sealed class AuthenticationTests : IAsyncLifetime
         var result = await client.GetStringAsync($"/admin/users?q={id}&id={userId}");
         Assert.Contains("action=\"/admin/users/save\"", result);
         Assert.Contains("class=\"directory-profile-tabs\"", result);
+        Assert.Equal(2, Regex.Matches(result, Regex.Escape($"Mikaela &lt;test&gt; Reyes Dizon ({id})")).Count);
         Assert.DoesNotContain("Mikaela <test>", result); Assert.Contains("Mikaela &lt;test&gt;", result); Assert.DoesNotContain(_password, result);
         var version = WebUtility.HtmlDecode(Regex.Match(result, "name=\"Editor.Version\"[^>]*value=\"([^\"]+)\"").Groups[1].Value); Assert.NotEmpty(version);
         var edit = new Dictionary<string,string> { ["Editor.Id"] = userId.ToString(), ["Editor.Version"] = version, ["Editor.Email"] = email, ["Editor.Role"] = "Student", ["Editor.StudentId"] = "forged", ["Editor.FirstName"] = "Mikaela", ["Editor.LastName"] = "Dizon", ["Editor.BirthDate"] = "2005-05-15", ["Editor.Gender"] = "Female", ["Editor.Campus"] = "San Bartolome", ["Editor.College"] = "College of Computer Studies", ["Editor.Program"] = "BSIT", ["Editor.Active"] = "false", ["Editor.Password"] = _password + "new", ["__RequestVerificationToken"] = csrf };
@@ -724,9 +725,9 @@ public sealed class AuthenticationTests : IAsyncLifetime
         using var client = NewClient(); using var login = await SignInAsync(client, _adminEmail, _password);
         var filters = $"q={_studentId}&role=Student&status=Active&college=Computing&program=Information%20Technology&campus=Main";
         var html = await client.GetStringAsync("/admin/users?" + filters);
-        Assert.Contains(_studentEmail, html); Assert.Contains("Information Technology", html); Assert.Contains("1–1 of 1", html);
-        Assert.Contains("aria-label=\"Previous page\"", html); Assert.Contains("aria-label=\"Next page\"", html);
-        Assert.Equal(2, Regex.Matches(html, "class=\"directory-page-arrow\" disabled").Count);
+        Assert.Contains(_studentEmail, html); Assert.Contains("Information Technology", html); Assert.Contains("Showing 1-1 out of 1", html);
+        Assert.Contains($"Test Student ({_studentId})", html);
+        Assert.DoesNotContain("aria-label=\"User pages\"", html);
         Assert.DoesNotContain("Export CSV", html);
         var quickFilters = Regex.Matches(html, "<a\\b[^>]*class=\"directory-summary-filter\"[^>]*>[\\s\\S]*?</a>");
         Assert.Equal(4, quickFilters.Count);
@@ -746,10 +747,52 @@ public sealed class AuthenticationTests : IAsyncLifetime
         }
         var link = WebUtility.HtmlDecode(Regex.Match(html, "href=\"([^\"]+)\"[^>]*>View</a>").Groups[1].Value); Assert.Contains("college=Computing", link); Assert.Contains("campus=Main", link);
         var empty = await client.GetStringAsync("/admin/users?q=missing-" + Guid.NewGuid().ToString("N"));
-        Assert.Contains("0–0 of 0", empty);
+        Assert.Contains("Showing 0-0 out of 0", empty);
+        Assert.DoesNotContain("aria-label=\"User pages\"", empty);
         foreach (var path in new[] { "/admin/users/export", "/admin/accounts/export", "/admin/students/export" })
         { using var removed = await client.GetAsync(path); Assert.Equal(HttpStatusCode.NotFound, removed.StatusCode); }
         foreach (var path in new[] { "/admin/accounts", "/admin/students" }) { var alias = await client.GetStringAsync(path); Assert.Contains("User Directory</h1>", alias); Assert.Contains("user-directory.js", alias); }
+    }
+
+    [Fact]
+    public async Task User_directory_numbered_pages_preserve_filters_and_show_the_actual_range()
+    {
+        await using var db = CreateContext();
+        var marker = Guid.NewGuid().ToString("N");
+        var passwordHash = await db.Users.Where(user => user.Email == _studentEmail).Select(user => user.PasswordHash).SingleAsync();
+        db.Users.AddRange(Enumerable.Range(1, 176).Select(number => new User
+        {
+            Email = $"{marker}-{number:000}@example.test", Role = "Student", IsActive = number <= 121,
+            PasswordHash = passwordHash, PasswordSalt = "",
+            Student = new Student
+            {
+                StudentId = $"P-{marker}-{number:000}", FirstName = "Mikaela Grace", MiddleName = "Reyes", LastName = "Navarro",
+                Gender = "Female", CampusBranch = "Main", Department = "Computing", Program = "Information Technology"
+            }
+        }));
+        await db.SaveChangesAsync();
+        using var client = NewClient(); using var login = await SignInAsync(client, _adminEmail, _password);
+        var filters = $"q={marker}&role=Student&college=Computing&program=Information%20Technology&campus=Main";
+        var first = await client.GetStringAsync("/admin/users?" + filters + "&status=Active");
+        Assert.Contains("Showing 1-25 out of 121", first);
+        Assert.Matches("aria-current=\"page\"[^>]*>1</a>", first);
+        Assert.Equal(5, Regex.Matches(first, "class=\"directory-page-number\"").Count);
+        var lastLink = Regex.Match(first, "<a\\b[^>]*aria-label=\"Page 5\"[^>]*>").Value;
+        var lastUrl = WebUtility.HtmlDecode(Regex.Match(lastLink, "href=\"([^\"]+)\"").Groups[1].Value);
+        foreach (var pair in new[] { $"q={marker}", "role=Student", "status=Active", "college=Computing", "program=Information%20Technology", "campus=Main", "page=5" })
+            Assert.Contains(pair, lastUrl);
+        var last = await client.GetStringAsync(lastUrl);
+        Assert.Contains("Showing 101-121 out of 121", last);
+        Assert.Matches("aria-current=\"page\"[^>]*>5</a>", last);
+        Assert.Contains($"{marker}-121@example.test", last);
+        Assert.DoesNotContain($"{marker}-100@example.test", last);
+        var middle = await client.GetStringAsync("/admin/users?" + filters + "&page=4");
+        Assert.Contains("Showing 76-100 out of 176", middle);
+        Assert.Matches("aria-current=\"page\"[^>]*>4</a>", middle);
+        Assert.Equal(5, Regex.Matches(middle, "class=\"directory-page-number\"").Count);
+        Assert.Equal(2, Regex.Matches(middle, "class=\"w-3 text-center\" aria-hidden=\"true\"").Count);
+        Assert.Contains("aria-label=\"Page 1\"", middle);
+        Assert.Contains("aria-label=\"Page 8\"", middle);
     }
 
     [Theory]

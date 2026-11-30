@@ -7,6 +7,12 @@
     ViewData["AdminSection"] = "Users";
     var editor = Model.Editor;
     var self = editor?.Id == Model.ActorId;
+    var firstUser = Model.Rows.Count == 0 ? 0 : (Model.Page - 1) * 25 + 1;
+    var lastUser = Model.Rows.Count == 0 ? 0 : firstUser + Model.Rows.Count - 1;
+    var firstMiddlePage = Math.Clamp(Model.Page - 1, 2, Math.Max(2, Model.Pages - 3));
+    int[] pageNumbers = Model.Pages <= 5
+        ? [.. Enumerable.Range(1, Model.Pages)]
+        : [1, .. Enumerable.Range(firstMiddlePage, 3), Model.Pages];
     Dictionary<string, string> Routes() => new() { ["q"] = Model.Q, ["role"] = Model.Role, ["status"] = Model.Status, ["college"] = Model.College, ["program"] = Model.Program, ["campus"] = Model.Campus, ["page"] = Model.Page.ToString() };
 }
 <main class="w-full px-4 pt-6 pb-8 sm:px-6 lg:px-8">
@@ -55,7 +61,7 @@
                 @foreach (var row in Model.Rows)
                 {
                     <tr class="grid grid-cols-1 items-center sm:grid-cols-2 xl:table-row">
-                        <td class="block min-w-0 xl:table-cell px-4 py-4"><span class="mb-1 block text-xs text-campus-muted xl:sr-only">Account</span><strong class="wrap-anywhere">@row.Email</strong>@if (row.Id == Model.ActorId) { <span class="ml-2 text-xs text-campus-action">You</span> }@if (row.StudentId is not null) { <p class="mt-1 text-xs wrap-anywhere text-campus-muted">@row.Name · @row.StudentId</p> }</td>
+                        <td class="block min-w-0 xl:table-cell px-4 py-4"><span class="mb-1 block text-xs text-campus-muted xl:sr-only">Account</span><strong class="wrap-anywhere">@row.Email</strong>@if (row.Id == Model.ActorId) { <span class="ml-2 text-xs text-campus-action">You</span> }@if (row.StudentId is not null) { <p class="mt-1 text-xs wrap-anywhere text-campus-muted">@($"{row.Name} ({row.StudentId})")</p> }</td>
                         <td class="block min-w-0 xl:table-cell px-3 py-4"><span class="mb-1 block text-xs text-campus-muted xl:sr-only">College &amp; program</span><span class="block wrap-anywhere">@(row.Program ?? "—")</span><span class="mt-1 block text-xs wrap-anywhere text-campus-muted">@row.College</span></td>
                         <td class="block min-w-0 xl:table-cell px-3 py-4 text-xs wrap-anywhere"><span class="mb-1 block text-xs text-campus-muted xl:sr-only">Campus</span>@(row.Campus ?? "—")</td>
                         <td class="block min-w-0 xl:table-cell px-3 py-4"><span class="mb-1 block text-xs text-campus-muted xl:sr-only">Role</span>@(row.Role == "Admin" ? "Administrator" : row.Role)</td>
@@ -67,35 +73,35 @@
             </table>
         </div>
         @if (Model.Rows.Count == 0) { <p class="p-8 text-center text-sm text-campus-muted">No users match these filters. Try another search, reset filters, or add an account.</p> }
-        <nav aria-label="User pages" class="flex items-center justify-end gap-3 border-t border-campus-line px-4 py-2 text-sm text-campus-muted">
-            @{ var firstUser = Model.Matches == 0 ? 0 : (Model.Page - 1) * 25 + 1; var lastUser = Model.Matches == 0 ? 0 : firstUser + Model.Rows.Count - 1; }
-            <span class="whitespace-nowrap tabular-nums" aria-label="Users @firstUser to @lastUser of @Model.Matches">@firstUser.ToString("N0")–@lastUser.ToString("N0") of @Model.Matches.ToString("N0")</span>
-            <div class="flex gap-1">
-                @foreach (var offset in new[] { -1, 1 })
-                {
-                    var label = offset < 0 ? "Previous page" : "Next page";
-                    var disabled = offset < 0 ? Model.Page <= 1 : Model.Page >= Model.Pages;
-                    var path = offset < 0 ? "M15 18l-6-6 6-6" : "M9 6l6 6-6 6";
-                    if (disabled)
+        <footer class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-campus-line px-3 py-3 text-sm text-campus-muted sm:px-4">
+            <p class="tabular-nums">Showing @firstUser.ToString("N0")-@lastUser.ToString("N0") out of @Model.Matches.ToString("N0")</p>
+            @if (Model.Pages > 1)
+            {
+                <nav aria-label="User pages" class="ml-auto flex flex-wrap items-center justify-end gap-0.5">
+                    @{ var previousPage = 0; }
+                    @foreach (var pageNumber in pageNumbers)
                     {
-                        <button type="button" class="directory-page-arrow" disabled aria-label="@label" title="@label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="@path" /></svg></button>
+                        if (pageNumber - previousPage > 1)
+                        {
+                            <span class="w-3 text-center" aria-hidden="true">…</span>
+                        }
+                        <a asp-route="AdminUserDirectory" asp-all-route-data="@Routes()" asp-route-page="@pageNumber" class="directory-page-number"
+                           aria-label="Page @pageNumber" aria-current="@(pageNumber == Model.Page ? "page" : null)">@pageNumber.ToString("N0")</a>
+                        previousPage = pageNumber;
                     }
-                    else
-                    {
-                        <a asp-route="AdminUserDirectory" asp-all-route-data="@Routes()" asp-route-page="@(Model.Page + offset)" class="directory-page-arrow" aria-label="@label" title="@label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="@path" /></svg></a>
-                    }
-                }
-            </div>
-        </nav>
+                </nav>
+            }
+        </footer>
     </section>
     @if (editor is not null)
     {
+        var fullName = string.Join(" ", new[] { editor.FirstName, editor.MiddleName, editor.LastName }.Where(part => !string.IsNullOrWhiteSpace(part)));
         <dialog open id="account-profile-dialog" class="student-directory-dialog directory-profile-dialog" aria-labelledby="account-profile-title">
             <form asp-route="AdminUserSave" method="post">
                 <input asp-for="Editor!.Id" type="hidden" /><input asp-for="Editor!.Version" type="hidden" />
                 <partial name="_QueryFields" model="Model.Query" />
                 <header class="flex items-start justify-between gap-3 border-b border-campus-line pb-4">
-                    <div class="min-w-0"><h2 id="account-profile-title" class="text-xl font-bold">@(editor.Role == "Student" ? "Student profile" : "Account details")</h2><p class="mt-1 text-sm wrap-anywhere text-campus-muted">@(string.IsNullOrWhiteSpace(editor.StudentId) ? editor.Email : $"{editor.FirstName} {editor.LastName} · {editor.StudentId}")</p></div>
+                    <div class="min-w-0"><h2 id="account-profile-title" class="text-xl font-bold">@(editor.Role == "Student" ? "Student profile" : "Account details")</h2><p class="mt-1 text-sm wrap-anywhere text-campus-muted">@(string.IsNullOrWhiteSpace(editor.StudentId) ? editor.Email : $"{fullName} ({editor.StudentId})")</p></div>
                     <a asp-route="AdminUserDirectory" asp-route-q="@Model.Q" asp-route-role="@Model.Role" asp-route-status="@Model.Status" asp-route-college="@Model.College" asp-route-program="@Model.Program" asp-route-campus="@Model.Campus" asp-route-page="@Model.Page" class="event-secondary shrink-0">Close</a>
                 </header>
                 @if (!ViewData.ModelState.IsValid)
