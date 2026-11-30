@@ -1,4 +1,5 @@
-@model MVC_QCUEventsManagement.ViewModels.Admin.UserDirectoryViewModel
+@using MVC_QCUEventsManagement.ViewModels.Admin
+@model UserDirectoryViewModel
 @inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment HostingEnvironment
 @{ var useEmailDefault = HostingEnvironment.IsDevelopment(); }
 
@@ -31,12 +32,22 @@
         <a asp-route="AdminUserTemplate" class="event-secondary mt-4">Download template</a>
         @if (!ViewData.ModelState.IsValid && Model.Open == "import")
         {
-            <div asp-validation-summary="All" role="alert" class="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-800"></div>
+            <partial name="_Toast" model='new UserDirectoryToast("error", "Roster couldn’t be imported. Review the details in this form.")' />
+            <div asp-validation-summary="All" class="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-800"></div>
         }
         @if (Model.ImportReport is { } report)
         {
+            var created = $"{report.Created} {(report.Created == 1 ? "student" : "students")}";
+            var toast = (report.Created, report.Errors.Count) switch
+            {
+                (0, 0) => new UserDirectoryToast("warning", "The roster didn’t contain any student rows."),
+                (0, _) => new UserDirectoryToast("error", "No students were imported. Review the rows with errors."),
+                (_, 0) => new UserDirectoryToast("success", $"Imported {created}."),
+                _ => new UserDirectoryToast("warning", $"Imported {created}. Review the rows with errors.")
+            };
+            <partial name="_Toast" model="toast" />
             <section aria-label="Import result" class="mt-5 rounded-lg border border-campus-line p-4">
-                <h3 class="text-sm font-semibold">@report.Created created · @report.Errors.Count errors</h3>
+                <h3 class="text-sm font-semibold">@report.Created created · @report.Errors.Count @(report.Errors.Count == 1 ? "error" : "errors")</h3>
                 @if (report.Errors.Count > 0)
                 {
                     <ul class="mt-3 space-y-2 text-sm text-red-800">

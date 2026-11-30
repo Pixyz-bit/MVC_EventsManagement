@@ -61,7 +61,7 @@ public sealed class UserDirectoryController(AccountManagementService accounts, S
         {
             if (!ModelState.IsValid) throw new ValidationException("Review the account and student fields.");
             await accounts.SaveAsync(input, ActorId, ct, editBirthDate: Request.Path == "/admin/users/save");
-            TempData["AccountMessage"] = "Profile and account changes saved.";
+            TempData["AccountMessage"] = input.Role == "Student" ? "Profile and account changes saved." : "Account changes saved.";
             return RedirectToRoute("AdminUserDirectory", query);
         }
         catch (KeyNotFoundException) { return NotFound(); }

@@ -8,7 +8,11 @@
             <div><h2 id="create-account-title" class="text-xl font-bold">Add account</h2><p class="mt-1 text-sm text-campus-muted">Choose an account type to see the required fields.</p></div>
             <button type="button" data-close-user-dialog class="event-secondary">Close</button>
         </header>
-        @if (!ViewData.ModelState.IsValid && Model.Open == "create") { <div asp-validation-summary="All" role="alert" class="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-800"></div> }
+        @if (!ViewData.ModelState.IsValid && Model.Open == "create")
+        {
+            <partial name="_Toast" model='new UserDirectoryToast("error", "Account couldn’t be created. Review the details in this form.")' />
+            <div asp-validation-summary="All" class="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-800"></div>
+        }
         <div class="mt-5"><label asp-for="NewAccount.Role" class="event-label">Account type *</label><select asp-for="NewAccount.Role" class="event-input" aria-controls="create-student-fields" required><option value="Student">Student</option><option value="Admin">Administrator</option></select></div>
         <p id="create-account-description" class="mt-2 text-xs text-campus-muted" aria-live="polite">@(Model.NewAccount.Role == "Admin" ? "Administrator accounts manage events, attendance and user access." : "Student accounts include a student profile and access to event registration.")</p>
         <fieldset id="create-student-fields" hidden="@(Model.NewAccount.Role == "Admin")" disabled="@(Model.NewAccount.Role == "Admin")" class="mt-5 grid gap-4 sm:grid-cols-2">

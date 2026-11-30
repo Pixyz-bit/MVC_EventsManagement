@@ -675,15 +675,24 @@ public sealed class AuthenticationTests : IAsyncLifetime
         Dictionary<string,string> Fields() => new() { ["NewAccount.Role"] = "Student", ["NewAccount.StudentId"] = id, ["NewAccount.Email"] = email, ["NewAccount.FirstName"] = "Mikaela <test>", ["NewAccount.LastName"] = "Dizon", ["NewAccount.BirthDate"] = "2005-04-14", ["NewAccount.Gender"] = "Female", ["NewAccount.Campus"] = "San Bartolome", ["NewAccount.College"] = "College of Computer Studies", ["NewAccount.Program"] = "BSIT", ["NewAccount.Active"] = "true", ["NewAccount.Password"] = _password, ["__RequestVerificationToken"] = csrf };
         using var missingCsrf = await client.PostAsync("/admin/users/create", Form()); Assert.Equal(HttpStatusCode.BadRequest, missingCsrf.StatusCode);
         using var created = await client.PostAsync("/admin/users/create", new FormUrlEncodedContent(Fields())); Assert.StartsWith("/admin/users", RedirectPath(created));
+        var createdPage = await client.GetStringAsync(RedirectPath(created));
+        Assert.Contains("data-directory-toast data-tone=\"success\"", createdPage);
+        Assert.Contains("Student profile and account created.", createdPage);
+        Assert.DoesNotContain("data-directory-toast", await client.GetStringAsync(RedirectPath(created)));
         await using var db = CreateContext();
         var userId = await db.Users.Where(u => u.Email == email).Select(u => u.UserId).SingleAsync();
         var result = await client.GetStringAsync($"/admin/users?q={id}&id={userId}");
         Assert.Contains("action=\"/admin/users/save\"", result);
+        Assert.Contains("class=\"directory-profile-tabs\"", result);
         Assert.DoesNotContain("Mikaela <test>", result); Assert.Contains("Mikaela &lt;test&gt;", result); Assert.DoesNotContain(_password, result);
         var version = WebUtility.HtmlDecode(Regex.Match(result, "name=\"Editor.Version\"[^>]*value=\"([^\"]+)\"").Groups[1].Value); Assert.NotEmpty(version);
         var edit = new Dictionary<string,string> { ["Editor.Id"] = userId.ToString(), ["Editor.Version"] = version, ["Editor.Email"] = email, ["Editor.Role"] = "Student", ["Editor.StudentId"] = "forged", ["Editor.FirstName"] = "Mikaela", ["Editor.LastName"] = "Dizon", ["Editor.BirthDate"] = "2005-05-15", ["Editor.Gender"] = "Female", ["Editor.Campus"] = "San Bartolome", ["Editor.College"] = "College of Computer Studies", ["Editor.Program"] = "BSIT", ["Editor.Active"] = "false", ["Editor.Password"] = _password + "new", ["__RequestVerificationToken"] = csrf };
         using var saved = await client.PostAsync("/admin/users/save", new FormUrlEncodedContent(edit)); Assert.StartsWith("/admin/users", RedirectPath(saved));
+        var savedPage = await client.GetStringAsync(RedirectPath(saved));
+        Assert.Contains("data-directory-toast data-tone=\"success\"", savedPage);
+        Assert.Contains("Profile and account changes saved.", savedPage);
         using var stale = await client.PostAsync("/admin/users/save", new FormUrlEncodedContent(edit)); var staleHtml = await stale.Content.ReadAsStringAsync(); Assert.Contains("The account changed", staleHtml); Assert.DoesNotContain(_password, staleHtml);
+        Assert.Contains("data-directory-toast data-tone=\"error\"", staleHtml);
         var profile = await db.Students.AsNoTracking().Include(s => s.User).SingleAsync(s => s.StudentId == id);
         Assert.False(profile.User.IsActive); Assert.Equal(new DateOnly(2005, 5, 15), profile.BirthDate);
         Assert.Equal(PasswordVerificationResult.Success, new PasswordHasher<User>().VerifyHashedPassword(profile.User, profile.User.PasswordHash, _password + "new"));
@@ -698,9 +707,11 @@ public sealed class AuthenticationTests : IAsyncLifetime
         var email = $"admin-create-{Guid.NewGuid():N}@example.test";
         FormUrlEncodedContent Input(string role, string targetEmail) => Form(("NewAccount.Role", role), ("NewAccount.Email", targetEmail), ("NewAccount.Password", _password), ("NewAccount.Active", "true"), ("__RequestVerificationToken", csrf));
         using var created = await client.PostAsync("/admin/users/create", Input("Admin", email)); Assert.StartsWith("/admin/users", RedirectPath(created));
+        Assert.Contains("Administrator account created.", await client.GetStringAsync(RedirectPath(created)));
         await using var db = CreateContext();
         var user = await db.Users.AsNoTracking().Include(u => u.Student).SingleAsync(u => u.Email == email); Assert.Equal("Admin", user.Role); Assert.Null(user.Student);
         using var duplicate = await client.PostAsync("/admin/users/create", Input("Admin", email)); var html = await duplicate.Content.ReadAsStringAsync(); Assert.Contains("already belongs", html); Assert.DoesNotContain(_password, html);
+        Assert.Contains("data-directory-toast data-tone=\"error\"", html);
         Assert.Contains("id=\"create-account-dialog\" open", html); Assert.Contains("id=\"create-student-fields\" hidden", html);
         var invalidEmail = $"incomplete-{Guid.NewGuid():N}@example.test";
         using var incomplete = await client.PostAsync("/admin/users/create", Input("Student", invalidEmail)); Assert.DoesNotContain(_password, await incomplete.Content.ReadAsStringAsync()); Assert.False(await db.Users.AnyAsync(u => u.Email == invalidEmail));
@@ -817,12 +828,16 @@ public sealed class AuthenticationTests : IAsyncLifetime
         if (environment == "Production" && !useBatchPassword)
         {
             Assert.Contains("Enter an initial password for imported accounts.", html);
+            Assert.Contains("data-directory-toast data-tone=\"error\"", html);
             Assert.False(await db.Users.AnyAsync(u => u.Email == email));
             return;
         }
 
         Assert.Contains("1 created", html);
-        Assert.Contains("1 errors", html);
+        Assert.Contains("1 error", html);
+        Assert.Contains("data-directory-toast data-tone=\"warning\"", html);
+        Assert.Contains("Imported 1 student. Review the rows with errors.", html);
+        Assert.Contains("Row 3: BirthDate must use", html);
         Assert.True(await db.Students.AnyAsync(s => s.StudentId == "CSV-" + marker && s.User.Email == email));
         using var student = factory.CreateClient(clientOptions);
         using var studentLogin = await SignInAsync(student, email, useBatchPassword ? _password : email);

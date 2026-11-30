@@ -4,6 +4,8 @@ Student cards now use compact square dimensions with available/total seating, an
 
 Last updated: 2026-11-30 (Asia/Manila).
 
+User Directory student profiles now use keyboard-operable tabs. Account creation, saves and CSV imports report their outcomes through toasts. The local preview is refreshed. See [design](../DESIGN.md) and [testing](TESTING.md).
+
 Login wallpaper now physically shifts right on desktop by occupying the rightmost 70% of the viewport, with a centered crop. The form and half-width fade retain their positions; mobile stays full-width. Tailwind, Release publish and live-browser bounds/render checks passed; see DESIGN.md and TESTING.md.
 
 Student card refinement: visible sponsors removed, compact square 1:1 cards with available/total seating implemented and existing modal sponsor details retained. Dashboard HTTP/SQL and Release publish passed. The horizontal event modal is now approved and implemented. The user approved using the generated wallpaper and editing its sign to the requested two lines; the final image is shared by login and events without banners. Standard desktop modal content fits without internal scrolling; mobile reflow and existing registration routes were verified. See DESIGN.md and TESTING.md.

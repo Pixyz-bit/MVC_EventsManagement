@@ -19,7 +19,7 @@
     </header>
     @if (TempData["AccountMessage"] is string message)
     {
-        <p role="status" class="mt-5 rounded-lg bg-emerald-50 p-4 text-sm text-emerald-800">@message</p>
+        <partial name="_Toast" model='new UserDirectoryToast("success", message)' />
     }
     <nav aria-label="Quick account filters" class="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
         @foreach (var (label, count, role, status) in new[] { ("Total accounts", Model.Total, "", ""), ("Active administrators", Model.Admins, "Admin", "Active"), ("Active students", Model.Students, "Student", "Active"), ("Inactive accounts", Model.Inactive, "", "Inactive") })
@@ -90,20 +90,24 @@
     </section>
     @if (editor is not null)
     {
-        <dialog open id="account-profile-dialog" class="student-directory-dialog" aria-labelledby="account-profile-title" data-student="@(editor.Role == "Student" ? "true" : "false")">
+        <dialog open id="account-profile-dialog" class="student-directory-dialog directory-profile-dialog" aria-labelledby="account-profile-title">
             <form asp-route="AdminUserSave" method="post">
                 <input asp-for="Editor!.Id" type="hidden" /><input asp-for="Editor!.Version" type="hidden" />
                 <partial name="_QueryFields" model="Model.Query" />
-                <header class="flex flex-wrap items-start justify-between gap-3 border-b border-campus-line pb-4">
-                    <div><h2 id="account-profile-title" class="text-xl font-bold">@(editor.Role == "Student" ? "Student profile" : "Account details")</h2><p class="mt-1 text-sm wrap-anywhere text-campus-muted">@(string.IsNullOrWhiteSpace(editor.StudentId) ? editor.Email : $"{editor.FirstName} {editor.LastName} · {editor.StudentId}")</p></div>
-                    <a asp-route="AdminUserDirectory" asp-route-q="@Model.Q" asp-route-role="@Model.Role" asp-route-status="@Model.Status" asp-route-college="@Model.College" asp-route-program="@Model.Program" asp-route-campus="@Model.Campus" asp-route-page="@Model.Page" class="event-secondary">Close</a>
+                <header class="flex items-start justify-between gap-3 border-b border-campus-line pb-4">
+                    <div class="min-w-0"><h2 id="account-profile-title" class="text-xl font-bold">@(editor.Role == "Student" ? "Student profile" : "Account details")</h2><p class="mt-1 text-sm wrap-anywhere text-campus-muted">@(string.IsNullOrWhiteSpace(editor.StudentId) ? editor.Email : $"{editor.FirstName} {editor.LastName} · {editor.StudentId}")</p></div>
+                    <a asp-route="AdminUserDirectory" asp-route-q="@Model.Q" asp-route-role="@Model.Role" asp-route-status="@Model.Status" asp-route-college="@Model.College" asp-route-program="@Model.Program" asp-route-campus="@Model.Campus" asp-route-page="@Model.Page" class="event-secondary shrink-0">Close</a>
                 </header>
-                <div asp-validation-summary="All" class="mt-3 text-sm text-rose-800"></div>
-                <div role="tablist" aria-label="Profile information" class="mt-4 flex flex-wrap gap-2 border-b border-campus-line pb-3" hidden>
-                    <button id="account-student-tab" type="button" role="tab" aria-controls="account-student-panel" aria-selected="false" class="event-secondary aria-selected:border-blue-300 aria-selected:bg-blue-50 aria-selected:text-campus-action">Student Information</button>
-                    <button id="account-info-tab" type="button" role="tab" aria-controls="account-info-panel" aria-selected="true" class="event-secondary aria-selected:border-blue-300 aria-selected:bg-blue-50 aria-selected:text-campus-action">Account Information</button>
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <partial name="_Toast" model='new UserDirectoryToast("error", "Changes couldn’t be saved. Review the details in this form.")' />
+                    <div asp-validation-summary="All" class="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-800"></div>
+                }
+                <div role="tablist" aria-label="Profile information" class="directory-profile-tabs" hidden>
+                    <button id="account-student-tab" type="button" role="tab" aria-controls="account-student-panel" aria-selected="@(editor.Role == "Student" ? "true" : "false")" class="directory-profile-tab">Student Information</button>
+                    <button id="account-info-tab" type="button" role="tab" aria-controls="account-info-panel" aria-selected="@(editor.Role == "Student" ? "false" : "true")" class="directory-profile-tab">Account Information</button>
                 </div>
-                <section id="account-student-panel" role="tabpanel" aria-labelledby="account-student-tab" class="mt-5 grid gap-4 sm:grid-cols-2">
+                <section id="account-student-panel" class="mt-5 grid gap-4 sm:grid-cols-2" hidden="@(editor.Role != "Student")">
                     <div><label asp-for="Editor!.StudentId" class="event-label">Student ID</label><input asp-for="Editor!.StudentId" readonly="@editor.HasStudentProfile" maxlength="50" class="event-input" /></div>
                     <div><label asp-for="Editor!.Campus" class="event-label">Campus</label><select asp-for="Editor!.Campus" class="event-input"><option value="">Select campus</option>@foreach (var campus in CreateEventInput.Branches.Union(new[] { editor.Campus }).Where(c => !string.IsNullOrEmpty(c))) { <option>@campus</option> }</select></div>
                     <div><label asp-for="Editor!.FirstName" class="event-label">First name</label><input asp-for="Editor!.FirstName" maxlength="100" class="event-input" /></div>
@@ -114,7 +118,7 @@
                     <div><label asp-for="Editor!.College" class="event-label">College</label><select asp-for="Editor!.College" class="event-input"><option value="">Select college</option>@foreach (var college in CreateEventInput.ProgramOptions.Select(p => p.Department).Union(new[] { editor.College }).Where(c => !string.IsNullOrEmpty(c))) { <option>@college</option> }</select></div>
                     <div class="sm:col-span-2"><label asp-for="Editor!.Program" class="event-label">Academic program</label><select asp-for="Editor!.Program" class="event-input"><option value="">Select program</option>@foreach (var program in CreateEventInput.ProgramOptions) { <option value="@program.Code" data-college="@program.Department">@program.Code</option> }@if (!string.IsNullOrEmpty(editor.Program) && !CreateEventInput.ProgramOptions.Any(p => p.Code == editor.Program)) { <option data-college="@editor.College">@editor.Program</option> }</select></div>
                 </section>
-                <section id="account-info-panel" role="tabpanel" aria-labelledby="account-info-tab" class="mt-5 grid gap-4 sm:grid-cols-2">
+                <section id="account-info-panel" class="mt-5 grid gap-4 sm:grid-cols-2">
                     <div class="sm:col-span-2"><label asp-for="Editor!.Email" class="event-label">Email address</label><input asp-for="Editor!.Email" type="email" maxlength="150" required class="event-input" /></div>
                     @if (self) { <input type="hidden" name="Editor.Role" value="Admin" /><input type="hidden" name="Editor.Active" value="true" /> }
                     <div><label asp-for="Editor!.Role" class="event-label">Role</label><select asp-for="Editor!.Role" disabled="@self" class="event-input"><option value="Admin">Administrator</option><option value="Student">Student</option></select></div>

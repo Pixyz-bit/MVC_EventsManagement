@@ -14,3 +14,5 @@ public sealed record UserDirectoryViewModel(IReadOnlyList<ManagedAccountRow> Row
     public IReadOnlyDictionary<string, string[]> ProgramColleges { get; init; } = new Dictionary<string, string[]>();
     public UserDirectoryQuery Query => new() { Q = Q, Role = Role, Status = Status, Page = Page, College = College, Program = Program, Campus = Campus };
 }
+
+public sealed record UserDirectoryToast(string Tone, string Message);

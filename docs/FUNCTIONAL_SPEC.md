@@ -65,6 +65,7 @@ Acceptance: verify new-account hashes, incorrect passwords, malformed hashes, sa
 - [x] Manage email, role, active state, optional new password and student demographics when Student is selected. Validate email shape, supported role, lengths and required profile fields.
 - [x] Save managed user/profile/password changes atomically. Acting admin must remain active; block self-demotion/self-deactivation and leaving no active administrator. Recheck guards inside the transaction to protect concurrent changes.
 - [x] Reject stale account snapshots and handle losing concurrent/deadlocked saves with a safe reopen-and-retry message rather than an HTTP 500. Clear submitted passwords from the rendered error form; do not automatically replay a stale edit.
+- [x] Show a toast after account creation or save confirms success, and show an error toast with the form still open if either operation fails. Keep the validation or retry instructions in the form. Access, role and password changes use the Save changes feedback.
 - [x] Preserve existing StudentId and registration history. User Directory permits validated birthdate edits, matching the former student editor; the legacy account-save alias retains its birthdate-preserving behavior. Create an absent student profile when converting to Student; reject duplicate profiles. Promotion to Admin does not automatically delete a linked profile/history.
 
 Acceptance: invalid email/profile causes full rollback; forged IDs cannot bypass guards; concurrent changes cannot remove the last active admin. No persisted account-photo field/write was found in the five-table schema/current account save handler; an unused upload control is not a completed feature.
@@ -131,7 +132,7 @@ Acceptance: no orphan account/profile on failure; duplicate prevention survives 
 
 - [x] UTF-8 CSV upload/template uses StudentId,FirstName,MiddleName,LastName,Gender,CampusBranch,Department,Program,Email,BirthDate.
 - [x] Retain twelve-column legacy format: same first eight fields, then YearLevel,Section,Email,BirthDate. Ignore legacy year/section for profile persistence.
-- [x] CSV skips header/blank lines, requires ID/first/last/email, rejects existing IDs/emails, and processes rows independently. Preserve valid rows when others fail; report accurate success/failure counts and row errors.
+- [x] CSV skips header/blank lines, requires ID/first/last/email, rejects existing IDs/emails, and processes rows independently. Preserve valid rows when others fail and report accurate counts and row errors in the dialog. The toast indicates full success, partial success, an empty roster or failure.
 - [x] Imported blank gender/campus defaults to Not Specified/San Bartolome. Blank imported birthdate remains null; malformed dates fail that row. Dates never determine credentials.
 - [x] In Development, a blank batch password uses each new student's trimmed email as their initial password, preserving case. A supplied batch password applies to all new accounts in the upload. Other environments require a batch password. The 15–128 character password limit applies to either method.
 - [x] Replace line.Split(',') with proper CSV parsing and header/schema validation; support accepted formats and quoted/Unicode content. Count success only when persistence succeeds.
